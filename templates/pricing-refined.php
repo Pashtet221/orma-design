@@ -1,7 +1,6 @@
 <?php defined('ABSPATH') || exit; ?>
 <div class="orma-layout-327 orma-layout orma-pricing-refined orma-mobile-flow" data-node="108:347">
-  <a class="orma-layout-328 orma-positioned orma-width orma-height" data-node="114:347" href="<?php echo esc_url(orma_url()); ?>">ORMA®</a>
-  <nav class="orma-layout-329 orma-positioned orma-width orma-height" data-node="114:348" aria-label="Основная навигация"><div class="orma-refined-nav"><a href="<?php echo esc_url(orma_url("works")); ?>">РАБОТЫ</a><a href="<?php echo esc_url(orma_url("services")); ?>">УСЛУГИ</a><a href="<?php echo esc_url(orma_url("pricing")); ?>">СТОИМОСТЬ</a><a href="<?php echo esc_url(orma_url("contacts")); ?>">КОНТАКТЫ</a></div></nav>
+  <div class="orma-refined-header"><?php get_template_part( 'template-parts/site-header' ); ?></div>
   <div class="orma-layout-330 orma-positioned orma-width orma-mobile-rule" data-node="114:349"></div>
   <p class="orma-layout-331 orma-positioned orma-width orma-height" data-node="114:350">05 / СТОИМОСТЬ</p>
   <h1 class="orma-layout-332 orma-positioned orma-width orma-height" data-node="114:351">Дизайн для вашей задачи</h1>

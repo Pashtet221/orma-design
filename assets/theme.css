@@ -277,3 +277,20 @@ body.orma-site{margin:0;background:#fff;color:#171717;font-family:Inter,Arial,sa
 .orma-layout .orma-nav .orma-menu-toggle[aria-expanded]::after{content:'';display:block;flex:none;width:18px;height:14px;background:linear-gradient(to bottom,currentColor 0 2px,transparent 2px 6px,currentColor 6px 8px,transparent 8px 12px,currentColor 12px 14px)}
 .orma-layout .orma-nav .orma-menu-toggle[aria-expanded] span{display:none}
 }
+/* Consistent linked ORMA lockup and room for all six navigation items. */
+.orma-layout .orma-header .orma-header-brand{display:inline-flex;align-items:center;gap:10px;flex-shrink:0;white-space:nowrap;color:#fff;text-decoration:none;font-size:24px;font-weight:500;letter-spacing:-.03em;line-height:1}
+.orma-layout .orma-header .orma-header-brand img{display:block;position:static;width:30px;height:28px;object-fit:contain;filter:brightness(0) invert(1)}
+.orma-layout .orma-header .orma-header-brand span{display:inline}
+.orma-layout .orma-header .orma-nav{width:auto;min-width:0;flex:1}
+.orma-layout .orma-header .orma-menu-items{gap:clamp(16px,2.3vw,34px)}
+.orma-refined-header{position:absolute;top:0;left:0;width:100%}
+.orma-layout .orma-refined-header .orma-header{width:100%;height:auto;min-height:90px;padding:24px 60px}
+@media(max-width:1000px) and (min-width:901px){.orma-layout .orma-header .orma-menu-items{gap:15px}.orma-layout .orma-header .orma-menu-items a{font-size:13px}}
+@media(max-width:900px){
+.orma-layout .orma-header .orma-header-brand{font-size:21px;gap:8px}
+.orma-layout .orma-header .orma-header-brand img{width:27px;height:25px}
+.orma-layout .orma-header .orma-nav{flex:0 0 auto;margin-left:auto}
+.orma-layout .orma-header .orma-menu-items{gap:0}
+.orma-refined-header{position:relative}
+.orma-layout .orma-refined-header .orma-header{padding:18px 20px;min-height:72px}
+}

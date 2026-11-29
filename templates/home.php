@@ -2,11 +2,11 @@
 <div class="orma-layout orma-home orma-home-v2">
 <section class="v2-hero" id="orma-top">
 <header class="v2-header orma-header">
-<a class="v2-logo" href="<?php echo esc_url( orma_url() ); ?>"><img src="<?php echo esc_url( get_theme_file_uri('/assets/media/about-imgGroup6.svg') ); ?>" alt="">ORMA®</a>
+<a class="orma-header-brand" href="<?php echo esc_url(orma_url()); ?>" aria-label="ORMA — главная"><img src="<?php echo esc_url(get_theme_file_uri('/assets/media/about-imgGroup6.svg')); ?>" alt="" width="30" height="28"><span>ORMA</span></a>
 <nav class="orma-nav" aria-label="Основная навигация">
 <button class="orma-menu-toggle" type="button" aria-expanded="false" aria-controls="orma-menu" aria-label="Открыть меню"><span></span><span></span><span></span></button>
 <div class="orma-menu-items" id="orma-menu">
-<?php foreach ( array('works'=>'Работы','services'=>'Услуги','about'=>'Обо мне','process'=>'Процесс','contacts'=>'Контакты') as $slug=>$label ) : ?>
+<?php foreach ( array('works'=>'Работы','services'=>'Услуги','about'=>'Обо мне','process'=>'Процесс','contacts'=>'Контакты','blog'=>'Блог') as $slug=>$label ) : ?>
 <a href="<?php echo esc_url( orma_url($slug) ); ?>"><?php echo esc_html($label); ?></a>
 <?php endforeach; ?>
 </div></nav>

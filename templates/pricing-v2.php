@@ -1,16 +1,13 @@
 <?php defined('ABSPATH') || exit; ?>
 <div class="orma-layout-1 orma-layout orma-pricing-v2" data-node="98:281">
   <header class="orma-layout-2 orma-row orma-width orma-header" data-node="98:282" id="orma-top">
-    <div class="orma-layout-3" data-node="98:283">
-      <div class="orma-layout-4 orma-width orma-height" data-node="98:284"><img class="orma-layout-5 orma-positioned orma-art" alt="" src="<?php echo esc_url( get_theme_file_uri( "/assets/media/pricing-v2-imgGroup6.svg" ) ); ?>"></div>
-      <a class="orma-layout-6 orma-link" data-node="98:288" href="<?php echo esc_url( orma_url( "" ) ); ?>">ORMA®</a>
-    </div>
+    <a class="orma-header-brand" href="<?php echo esc_url(orma_url()); ?>" aria-label="ORMA — главная"><img src="<?php echo esc_url(get_theme_file_uri('/assets/media/about-imgGroup6.svg')); ?>" alt="" width="30" height="28"><span>ORMA</span></a>
     <nav class="orma-layout-7 orma-row orma-width orma-nav" data-node="98:289" aria-label="Основная навигация">
 <button class="orma-menu-toggle" type="button" aria-expanded="false" aria-controls="orma-menu" aria-label="Открыть меню"><span></span><span></span><span></span></button><div class="orma-menu-items" id="orma-menu">      <a class="orma-layout-8 orma-link" data-node="98:290" href="<?php echo esc_url( orma_url( "works" ) ); ?>">Работы</a>
       <a class="orma-layout-8 orma-link" data-node="98:291" href="<?php echo esc_url( orma_url( "services" ) ); ?>">Услуги</a>
       <a class="orma-layout-8 orma-link" data-node="98:292" href="<?php echo esc_url( orma_url( "about" ) ); ?>">Обо мне</a>
       <a class="orma-layout-8" data-node="98:293" href="<?php echo esc_url(orma_url("process")); ?>">Процесс</a>
-      <a class="orma-layout-8 orma-link" data-node="98:294" href="<?php echo esc_url( orma_url( "contacts" ) ); ?>">Контакты</a></div>
+      <a class="orma-layout-8 orma-link" data-node="98:294" href="<?php echo esc_url( orma_url( "contacts" ) ); ?>">Контакты</a><a class="orma-layout-8 orma-link" href="<?php echo esc_url(orma_url('blog')); ?>">Блог</a></div>
     </nav>
     <a class="orma-layout-9 orma-row orma-width orma-height orma-link" data-node="98:295" href="<?php echo esc_url( orma_url( "contacts" ) ); ?>">      <p class="orma-layout-10" data-node="I98:295;76:4962">Обсудим проект ↗</p></a>
   </header>
