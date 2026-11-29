@@ -76,7 +76,7 @@ function orma_contact_url( $channel ) {
 
 function orma_customize( $customizer ) {
 	$customizer->add_section( 'orma_contacts', array( 'title' => 'ORMA — Контакты' ) );
-	$channels = array( 'email' => 'Почта для заявок', 'telegram' => 'Telegram', 'max' => 'MAX', 'whatsapp' => 'WhatsApp', 'linkedin' => 'LinkedIn' );
+	$channels = array( 'email' => 'Почта для заявок', 'telegram' => 'Telegram', 'max' => 'MAX', 'whatsapp' => 'WhatsApp', 'linkedin' => 'LinkedIn', 'dribbble' => 'Dribbble' );
 	foreach ( $channels as $channel => $label ) {
 		$key = 'orma_' . $channel;
 		$customizer->add_setting( $key, array( 'sanitize_callback' => 'email' === $channel ? 'sanitize_email' : 'esc_url_raw' ) );
