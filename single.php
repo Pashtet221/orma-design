@@ -1,4 +1,4 @@
 <?php
 defined( 'ABSPATH' ) || exit;
 
-orma_render( 'article' );
+orma_render( 'post' );

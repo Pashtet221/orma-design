@@ -1,0 +1,44 @@
+.orma-post-v2{background:#fff;color:#222}
+.orma-post-v2 .orma-header{background:#171717;width:100%;padding:24px 80px;min-height:96px;height:auto;position:relative}
+.orma-reading-article{max-width:960px;margin:0 auto;padding:52px 0 70px}
+.orma-post-v2 .post-back{display:inline-block;color:#999;font-size:14px;margin-bottom:28px}
+.orma-post-v2 .orma-reading-article h1{font-size:50px;line-height:1.12;letter-spacing:-.035em;font-weight:500;max-width:850px;margin:0 0 24px}
+.orma-post-v2 .post-subtitle{font-size:20px;line-height:1.5;color:#999;margin-bottom:26px}
+.orma-post-v2 .post-meta{font-size:14px;line-height:1.5;color:#999;margin-bottom:32px}
+.orma-post-v2 .post-hero{margin:0 0 48px;aspect-ratio:2.25;border-radius:10px;overflow:hidden;background:#050505}
+.orma-post-v2 .post-hero img{width:100%;height:100%;object-fit:cover;display:block}
+.orma-post-v2 .post-prose{font-size:18px;line-height:1.65;color:#606060;overflow-wrap:anywhere}
+.orma-post-v2 .post-prose>p:first-child{font-size:21px;margin-bottom:64px}
+.orma-post-v2 .post-prose p{margin:0 0 22px}
+.orma-post-v2 .post-prose h2{font-size:29px;line-height:1.3;font-weight:500;letter-spacing:-.025em;color:#333;margin:36px 0 14px}
+.orma-post-v2 .post-prose h3{font-size:24px;color:#333;margin:28px 0 14px}
+.orma-post-v2 .post-prose ul,.orma-post-v2 .post-prose ol{padding-left:22px;margin:0 0 24px}
+.orma-post-v2 .post-prose blockquote{border-left:3px solid #ddd;padding:8px 0 8px 24px;margin:36px 0;color:#333;font-size:21px}
+.orma-post-v2 .post-prose blockquote p{margin:0}
+.orma-post-v2 .post-prose img{max-width:100%;height:auto;border-radius:8px}
+.orma-post-v2 .post-prose a{text-decoration:underline}
+.orma-post-v2 .post-prose pre,.orma-post-v2 .post-prose .wp-block-table{overflow:auto;max-width:100%}
+.orma-post-v2 .post-actions{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:36px}
+.orma-post-v2 .post-actions a{display:flex;align-items:center;justify-content:center;padding:18px;border-radius:8px;background:#171717;color:#fff;font-size:15px}
+.orma-post-v2 .post-actions a:last-child{background:#f2f2f2;color:#333}
+.orma-post-v2 .post-actions a:hover{transform:translateY(-2px)}
+.orma-post-v2 .v2-journal{padding-top:70px;padding-bottom:90px}
+.orma-post-v2 .v2-articles p{color:#999}
+.orma-post-v2 .v2-tag{background:#ededed;color:#888}
+.orma-post-v2 .v2-cta{color:#fff;border-radius:0}
+@media(max-width:1100px){.orma-reading-article{max-width:calc(100% - 80px)}.orma-post-v2 .orma-header{padding:24px 40px}}
+@media(max-width:900px){.orma-post-v2 .orma-header{padding:18px 24px;min-height:76px}.orma-reading-article{padding-top:36px}.orma-post-v2 .orma-reading-article h1{font-size:42px}.orma-post-v2 .v2-journal{padding:40px 32px 65px}}
+@media(max-width:600px){
+.orma-reading-article{max-width:none;padding:32px 24px 45px}
+.orma-post-v2 .orma-reading-article h1{font-size:34px;margin-bottom:20px}
+.orma-post-v2 .post-subtitle{font-size:17px;margin-bottom:20px}
+.orma-post-v2 .post-meta{font-size:12px;margin-bottom:24px}
+.orma-post-v2 .post-hero{aspect-ratio:1.5;margin-bottom:30px}
+.orma-post-v2 .post-prose{font-size:16px;line-height:1.6}
+.orma-post-v2 .post-prose>p:first-child{font-size:18px;margin-bottom:36px}
+.orma-post-v2 .post-prose h2{font-size:25px;margin-top:30px}
+.orma-post-v2 .post-prose blockquote{font-size:18px;padding-left:18px}
+.orma-post-v2 .post-actions{grid-template-columns:1fr;gap:12px}
+.orma-post-v2 .v2-journal{padding:30px 24px 50px}
+}
+.orma-post-v2 .orma-header>.orma-link{border-radius:999px}
