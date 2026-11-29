@@ -67,3 +67,8 @@
   <div class="orma-layout-384 orma-positioned orma-width orma-height orma-mobile-background" data-node="114:403"></div>
   <a class="orma-layout-385 orma-positioned orma-width orma-height orma-refined-cta" data-node="114:404" href="<?php echo esc_url(orma_url("contacts")); ?>">Обсудить проект ↗</a>
 </div>
+<div class="orma-layout orma-desktop-footer-page">
+	<footer class="orma-footer orma-footer-unified">
+		<?php get_template_part( 'template-parts/desktop-footer' ); ?>
+	</footer>
+</div>

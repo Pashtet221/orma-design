@@ -22,6 +22,7 @@ function orma_assets() {
 	if ( $is_services ) {
 		wp_enqueue_style( 'orma-services', get_theme_file_uri( '/assets/services.css' ), array( 'orma-home' ), (string) filemtime( get_theme_file_path( '/assets/services.css' ) ) );
 	}
+	wp_enqueue_style( 'orma-footer', get_theme_file_uri( '/assets/footer.css' ), array( 'orma' ), (string) filemtime( get_theme_file_path( '/assets/footer.css' ) ) );
 }
 add_action( 'wp_enqueue_scripts', 'orma_assets' );
 

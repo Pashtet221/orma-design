@@ -1,4 +1,5 @@
-  <footer class="orma-layout-77 orma-width orma-footer" data-node="65:320">
+  <footer class="orma-layout-77 orma-width orma-footer orma-footer-unified" data-node="65:320">
+<?php get_template_part( 'template-parts/desktop-footer' ); ?>
     <div class="orma-layout-78 orma-row orma-width orma-footer-grid" data-node="I65:320;64:326">
       <div class="orma-layout-79 orma-width" data-node="I65:320;64:327">
         <h2 class="orma-layout-80" data-node="I65:320;64:328">ORMA</h2>

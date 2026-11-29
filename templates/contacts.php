@@ -114,7 +114,8 @@
       </div>
     </div>
   </section>
-  <footer class="orma-layout-77 orma-width orma-footer" data-node="79:449">
+  <footer class="orma-layout-77 orma-width orma-footer orma-footer-unified" data-node="79:449">
+<?php get_template_part( 'template-parts/desktop-footer' ); ?>
     <div class="orma-layout-78 orma-row orma-width orma-footer-grid" data-node="I79:449;64:326">
       <div class="orma-layout-79 orma-width" data-node="I79:449;64:327">
         <h2 class="orma-layout-80" data-node="I79:449;64:328">ORMA</h2>
