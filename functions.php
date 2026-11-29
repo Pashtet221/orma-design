@@ -15,8 +15,9 @@ function orma_assets() {
 	wp_enqueue_style( 'orma-layout', get_theme_file_uri( '/assets/layout.css' ), array(), $version );
 	wp_enqueue_style( 'orma', get_theme_file_uri( '/assets/theme.css' ), array( 'orma-layout' ), (string) filemtime( get_theme_file_path( '/assets/theme.css' ) ) );
 	wp_enqueue_script( 'orma', get_theme_file_uri( '/assets/theme.js' ), array(), (string) filemtime( get_theme_file_path( '/assets/theme.js' ) ), true );
+	$is_blog = is_page( 'blog' ) || is_page_template( 'page-templates/blog.php' );
 	$is_services = is_page( 'services' ) || is_page_template( 'page-templates/services.php' );
-	if ( is_front_page() || is_home() || $is_services || is_singular( 'post' ) ) {
+	if ( is_front_page() || is_home() || $is_services || $is_blog || is_singular( 'post' ) ) {
 		wp_enqueue_style( 'orma-home', get_theme_file_uri( '/assets/home.css' ), array( 'orma' ), (string) filemtime( get_theme_file_path( '/assets/home.css' ) ) );
 	}
 	if ( $is_services ) {
@@ -24,6 +25,9 @@ function orma_assets() {
 	}
 	if ( is_singular( 'post' ) ) {
 		wp_enqueue_style( 'orma-article', get_theme_file_uri( '/assets/article.css' ), array( 'orma-home' ), (string) filemtime( get_theme_file_path( '/assets/article.css' ) ) );
+	}
+	if ( $is_blog ) {
+		wp_enqueue_style( 'orma-blog', get_theme_file_uri( '/assets/blog.css' ), array( 'orma-home' ), (string) filemtime( get_theme_file_path( '/assets/blog.css' ) ) );
 	}
 	wp_enqueue_style( 'orma-footer', get_theme_file_uri( '/assets/footer.css' ), array( 'orma' ), (string) filemtime( get_theme_file_path( '/assets/footer.css' ) ) );
 }
@@ -215,3 +219,17 @@ function orma_blog_pagination_url() {
 	$url = is_home() && get_option( 'page_for_posts' ) ? get_permalink( get_option( 'page_for_posts' ) ) : orma_url( 'blog' );
 	return add_query_arg( 'orma_page', 999999, $url );
 }
+
+// Count public article page loads; editor visits and previews do not affect ranking.
+function orma_track_article_view() {
+	if ( ! is_singular( 'post' ) || is_preview() || 'GET' !== ( $_SERVER['REQUEST_METHOD'] ?? '' ) ) {
+		return;
+	}
+	$post_id = get_queried_object_id();
+	if ( current_user_can( 'edit_post', $post_id ) || 'publish' !== get_post_status( $post_id ) ) {
+		return;
+	}
+	$views = max( 0, (int) get_post_meta( $post_id, '_orma_view_count', true ) );
+	update_post_meta( $post_id, '_orma_view_count', $views + 1 );
+}
+add_action( 'template_redirect', 'orma_track_article_view' );
