@@ -383,3 +383,60 @@
 .orma-home .v2-footer-grid nav.v2-mobile-socials a{width:40px;height:40px;border:0;border-radius:10px;background:#202226}
 }
 @media(max-width:600px){.orma-home .v2-about h2{font-size:34px;font-weight:600;line-height:1.18}}
+/* Desktop home alignment with the supplied reference. */
+@media(min-width:901px){
+.orma-home .v2-hero{position:relative;isolation:isolate;overflow:hidden}
+.orma-home .v2-hero::after{content:'';position:absolute;z-index:-1;left:-12%;right:-18%;bottom:-265px;height:440px;border-radius:50%;border-top:2px solid #b9c7ffab;transform:rotate(-12deg);box-shadow:0 -8px 28px #8ea6ff75,inset 0 20px 35px #718df32b;pointer-events:none}
+.orma-home .v2-intro h1{font-weight:600;letter-spacing:-.045em;line-height:1.08}
+.orma-home .v2-button-outline{background:#ffffff25;border-color:#ffffff16;backdrop-filter:blur(10px)}
+.orma-home .v2-projects-heading h2{font-size:48px;font-weight:600}
+.orma-home .v2-projects-heading>p:last-child{max-width:425px;font-size:17px;line-height:1.45}
+.orma-home .orma-portfolio-tab{background:#bfbfbf;color:#171719}
+.orma-home .orma-portfolio-image,.orma-home .orma-portfolio-tab::after{display:none}
+.orma-home .orma-portfolio-tab>p:first-of-type{font-size:18px;text-shadow:none}
+.orma-home .orma-portfolio-side{font-size:24px;text-shadow:none}
+.orma-home .orma-portfolio-title{font-size:32px;text-shadow:none}
+.orma-home .orma-portfolio-description{font-size:14px;text-shadow:none}
+.orma-home .v2-services-heading h2{font-size:48px;line-height:1.12;font-weight:600}
+.orma-home .v2-services-heading p{font-size:17px;line-height:1.45;max-width:400px}
+.orma-home .v2-service h3{font-size:32px;font-weight:500;letter-spacing:-.02em}
+.orma-home .v2-service p{font-size:14px;line-height:1.45;max-width:320px}
+.orma-home .v2-service-number{font-size:14px}
+.orma-home .v2-about h2{font-size:48px;font-weight:600}
+.orma-home .v2-about>div>p:not(.v2-eyebrow){font-size:17px;line-height:1.45}
+.orma-home .v2-process{grid-template-columns:420px 1fr;gap:60px;align-items:center;padding:80px}
+.orma-home .v2-process h2{font-size:48px;line-height:1.12;font-weight:600;margin:60px 0 26px}
+.orma-home .v2-process>div>p:not(.v2-eyebrow){font-size:17px;line-height:1.45;max-width:365px}
+.orma-home .v2-process-link{margin-top:35px}
+.orma-home .v2-process ol{display:grid;gap:14px;counter-reset:desktop-step}
+.orma-home .v2-process li,.orma-home .v2-process li:last-child{counter-increment:desktop-step;min-height:136px;border:1px solid #e9e9ed;border-radius:18px;background:#fff;padding:24px 76px 24px 118px;display:flex;flex-direction:column;justify-content:center}
+.orma-home .v2-process li::before{content:'0' counter(desktop-step);position:absolute;left:auto;right:42px;top:50%;transform:translateY(-50%);font-size:16px;color:#92959e;padding:0;background:none}
+.orma-home .v2-step-icon{width:72px;height:72px;top:50%;transform:translateY(-50%);left:22px;border-radius:18px}
+.orma-home .v2-step-icon .v2-step-desktop{display:none}
+.orma-home .v2-step-icon .v2-step-mobile{display:block}
+.orma-home .v2-step-icon svg{width:38px;height:38px}
+.orma-home .v2-process li h3{font-size:23px;font-weight:600;line-height:1.25;margin-bottom:10px}
+.orma-home .v2-process li p{font-size:16px;line-height:1.4;color:#8a8c94;max-width:560px}
+.orma-home .v2-faq h2{font-size:48px;line-height:1.12;font-weight:600}
+.orma-home .v2-journal>h2{font-size:44px;font-weight:600}
+.orma-home .v2-articles h3{font-size:25px;font-weight:500;line-height:1.35}
+.orma-home .v2-articles p{font-size:15px;line-height:1.45}
+.orma-home .v2-cta{border-radius:0 0 50px 50px}
+.orma-home .v2-cta h2{font-size:68px;line-height:1.1;font-weight:500}
+}
+@media(min-width:901px) and (max-width:1100px){
+.orma-home .v2-process{grid-template-columns:300px 1fr;gap:32px;padding:55px 40px}
+.orma-home .v2-process h2{font-size:42px}
+.orma-home .v2-process li,.orma-home .v2-process li:last-child{padding:22px 48px 22px 88px}
+.orma-home .v2-step-icon{width:52px;height:52px;left:18px;border-radius:12px}
+.orma-home .v2-step-icon svg{width:29px;height:29px}
+.orma-home .v2-process li::before{right:20px;font-size:13px}
+.orma-home .v2-process li h3{font-size:20px}
+.orma-home .v2-service h3{font-size:29px}
+}
+@media(min-width:901px){
+.orma-home .v2-intro h1>.v2-mobile-title-line{display:inline}
+.orma-home .v2-mobile-process-cta{display:none}
+.orma-home .orma-portfolio{overflow:hidden}
+}
+@media(min-width:601px) and (max-width:900px){.orma-home .v2-intro h1>.v2-mobile-title-line{display:inline}.orma-home .v2-mobile-process-cta{display:none}}
