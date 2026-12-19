@@ -10,9 +10,11 @@
 			<?php endforeach; ?>
 		</nav>
 		<div class="end-social">
-			<?php foreach ( array( 'email'=>'', 'telegram'=>'Telegram', 'whatsapp'=>'WhatsApp', 'max'=>'Max', 'linkedin'=>'LinkedIn' ) as $channel => $icon ) : ?>
-				<a href="<?php echo esc_url( orma_contact_url( $channel ) ?: orma_url( 'contacts' ) ); ?>" aria-label="<?php echo esc_attr( $icon ?: 'Почта' ); ?>">
-					<img src="<?php echo esc_url( get_theme_file_uri( "/assets/media/contacts-img{$icon}.svg" ) ); ?>" alt="" width="28" height="28">
+			<?php foreach ( array( 'email'=>'Почта', 'telegram'=>'Telegram', 'whatsapp'=>'WhatsApp', 'max'=>'MAX', 'linkedin'=>'LinkedIn' ) as $channel => $icon ) : ?>
+				<a href="<?php echo esc_url( orma_contact_url( $channel ) ?: orma_url( 'contacts' ) ); ?>" aria-label="<?php echo esc_attr( $icon ); ?>">
+					<svg width="26" height="26" aria-hidden="true" fill="currentColor">
+						<use href="<?php echo esc_url( get_theme_file_uri( '/assets/media/footer-icons.svg' ) . '#' . $channel ); ?>"></use>
+					</svg>
 				</a>
 			<?php endforeach; ?>
 		</div>

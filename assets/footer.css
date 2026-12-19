@@ -6,7 +6,7 @@
 .orma-end nav a:hover,.end-base a:hover{text-decoration:underline}
 .end-social,.end-base{display:flex;gap:12px}
 .end-social a{display:grid;place-items:center;width:48px;height:48px;border-radius:11px;background:#292929;transition:transform .32s,background .32s}
-.end-social img{filter:brightness(0) invert(1)}
+.end-social svg{display:block}
 .end-social a:is(:hover,:focus-visible){transform:rotate(10deg);background:#414141}
 .end-social a:nth-child(even):is(:hover,:focus-visible){transform:rotate(-10deg)}
 .end-base{grid-column:1/-1;justify-content:space-between;border-top:1px solid #333;padding-top:24px;font-size:12px;color:#aaa}

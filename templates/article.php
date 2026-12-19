@@ -1,7 +1,7 @@
 <?php defined('ABSPATH') || exit; ?>
 <div class="orma-layout-1 orma-layout orma-article" data-node="38:1485">
   <header class="orma-layout-2 orma-row orma-width orma-header" data-node="65:305" id="orma-top">
-    <a class="orma-header-brand" href="<?php echo esc_url(orma_url()); ?>" aria-label="ORMA — главная"><img src="<?php echo esc_url(get_theme_file_uri('/assets/media/about-imgGroup6.svg')); ?>" alt="" width="30" height="28"><span>ORMA</span></a>
+    <?php get_template_part( 'template-parts/brand' ); ?>
     <nav class="orma-layout-7 orma-row orma-width orma-nav" data-node="65:312" aria-label="Основная навигация">
 <button class="orma-menu-toggle" type="button" aria-expanded="false" aria-controls="orma-menu" aria-label="Открыть меню"><span></span><span></span><span></span></button><div class="orma-menu-items" id="orma-menu">      <a class="orma-layout-8 orma-link" data-node="65:313" href="<?php echo esc_url( orma_url( "works" ) ); ?>">Работы</a>
       <a class="orma-layout-8 orma-link" data-node="65:314" href="<?php echo esc_url( orma_url( "services" ) ); ?>">Услуги</a>

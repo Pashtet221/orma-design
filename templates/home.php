@@ -26,7 +26,7 @@ $questions = array(
 	<section id="orma-top" class="ed-hero">
 		<div class="ed-wrap">
 			<header>
-				<a href="<?php echo esc_url( orma_url() ); ?>"><img width="120" height="29" alt="ORMA" src="<?php echo esc_url( get_theme_file_uri( '/assets/media/orma.svg' ) ); ?>"></a>
+				<?php get_template_part( 'template-parts/brand' ); ?>
 				<nav aria-label="Основная навигация">
 					<?php foreach ( array( 'works'=>'Работы', 'services'=>'Услуги', 'blog'=>'Блог', 'contacts'=>'Контакты' ) as $slug => $label ) : ?>
 						<a href="<?php echo esc_url( orma_url( $slug ) ); ?>"><?php echo esc_html( $label ); ?></a>
