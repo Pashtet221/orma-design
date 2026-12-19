@@ -147,3 +147,23 @@ document.querySelectorAll('.orma-home .orma-portfolio, .orma-home .v2-articles')
     window.addEventListener('resize', update, { passive: true });
     configure();
 });
+
+document.querySelectorAll('.ed-reading').forEach(section => {
+    const track = section.querySelector('.ed-posts');
+    section.querySelectorAll('button').forEach((button, index) => {
+        button.addEventListener('click', () => {
+            const next = index === 1;
+            const distance = track.children[1].offsetLeft - track.children[0].offsetLeft;
+            const end = track.scrollWidth - track.clientWidth;
+            if (end < 2) {
+                if (next) track.append(track.firstElementChild);
+                else track.prepend(track.lastElementChild);
+                return;
+            }
+            let left = track.scrollLeft + (next ? distance : -distance);
+            if (next && track.scrollLeft >= end - 1) left = 0;
+            if (!next && track.scrollLeft <= 1) left = end;
+            track.scrollTo({left, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+        });
+    });
+});

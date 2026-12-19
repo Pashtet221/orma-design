@@ -22,5 +22,4 @@
 			<?php the_posts_pagination(); ?>
 		<?php endif; ?>
 	</main>
-	<?php get_template_part( 'template-parts/site-footer' ); ?>
 </div>

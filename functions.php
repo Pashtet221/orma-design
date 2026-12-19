@@ -17,7 +17,10 @@ function orma_assets() {
 	wp_enqueue_script( 'orma', get_theme_file_uri( '/assets/theme.js' ), array(), (string) filemtime( get_theme_file_path( '/assets/theme.js' ) ), true );
 	$is_blog = is_page( 'blog' ) || is_page_template( 'page-templates/blog.php' );
 	$is_services = is_page( 'services' ) || is_page_template( 'page-templates/services.php' );
-	if ( is_front_page() || is_home() || $is_services || $is_blog || is_singular( 'post' ) ) {
+	if ( is_front_page() ) {
+		wp_enqueue_style( 'orma-editorial', get_theme_file_uri( '/assets/editorial.css' ), array( 'orma' ), (string) filemtime( get_theme_file_path( '/assets/editorial.css' ) ) );
+	}
+	if ( ( is_home() && ! is_front_page() ) || $is_services || $is_blog || is_singular( 'post' ) ) {
 		wp_enqueue_style( 'orma-home', get_theme_file_uri( '/assets/home.css' ), array( 'orma' ), (string) filemtime( get_theme_file_path( '/assets/home.css' ) ) );
 	}
 	if ( $is_services ) {
@@ -233,3 +236,35 @@ function orma_track_article_view() {
 	update_post_meta( $post_id, '_orma_view_count', $views + 1 );
 }
 add_action( 'template_redirect', 'orma_track_article_view' );
+
+function orma_featured_defaults() {
+	return array(
+		1 => array( 'title'=>'Furnitra', 'subtitle'=>'Интернет-магазин мебели · Концепт', 'image'=>'featured-0.webp' ),
+		2 => array( 'title'=>'Orbit', 'subtitle'=>'Дизайн цифрового продукта · Концепт', 'image'=>'featured-1.webp' ),
+		3 => array( 'title'=>'Atelier', 'subtitle'=>'Дизайн сайта · Концепт', 'image'=>'featured-2.webp' ),
+		4 => array( 'title'=>'Alder Home', 'subtitle'=>'Дизайн сайта · Концепт', 'image'=>'featured-3.webp' ),
+	);
+}
+
+function orma_customize_featured( $customizer ) {
+	$section = 'orma_featured';
+	$customizer->add_section( $section, array( 'title' => 'ORMA — Избранные работы' ) );
+	foreach ( orma_featured_defaults() as $i => $item ) {
+		foreach ( array( 'title'=>'Название', 'subtitle'=>'Подзаголовок', 'url'=>'Ссылка', 'image'=>'Обложка' ) as $field => $label ) {
+			$key = "orma_work_{$i}_{$field}";
+			$is_url = in_array( $field, array( 'url', 'image' ), true );
+			$customizer->add_setting( $key, array(
+				'default' => $is_url ? '' : $item[ $field ],
+				'sanitize_callback' => $is_url ? 'esc_url_raw' : 'sanitize_text_field',
+			) );
+			$args = array( 'section'=>$section, 'label'=>"{$i}. {$label}" );
+			if ( 'image' === $field ) {
+				$customizer->add_control( new WP_Customize_Image_Control( $customizer, $key, $args ) );
+			} else {
+				$args['type'] = $is_url ? 'url' : 'text';
+				$customizer->add_control( $key, $args );
+			}
+		}
+	}
+}
+add_action( 'customize_register', 'orma_customize_featured' );
