@@ -11,5 +11,5 @@ defined( 'ABSPATH' ) || exit;
 			<?php endforeach; ?>
 		</div>
 	</nav>
-	<a class="ed-pill" href="<?php echo esc_url( orma_url( 'contacts' ) ); ?>">Обсудить проект ↗</a>
+	<a class="ed-pill" href="<?php echo esc_url( $args['contact'] ?? orma_url( 'contacts' ) ); ?>">Обсудить проект ↗</a>
 </header>
