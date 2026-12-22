@@ -16,10 +16,11 @@ function orma_assets() {
 	wp_enqueue_style( 'orma', get_theme_file_uri( '/assets/theme.css' ), array( 'orma-layout' ), (string) filemtime( get_theme_file_path( '/assets/theme.css' ) ) );
 	wp_enqueue_script( 'orma', get_theme_file_uri( '/assets/theme.js' ), array(), (string) filemtime( get_theme_file_path( '/assets/theme.js' ) ), true );
 	$is_blog = is_page( 'blog' ) || is_page_template( 'page-templates/blog.php' );
+	$is_works = is_page( 'works' ) || is_page_template( 'page-templates/works.php' );
 	$is_contacts = is_page( 'contacts' ) || is_page_template( 'page-templates/contacts.php' );
 	$is_services = is_page( 'services' ) || is_page_template( 'page-templates/services.php' );
 	$detail = orma_service_detail();
-	if ( is_front_page() || $is_contacts || $is_services || $detail ) {
+	if ( is_front_page() || $is_works || $is_contacts || $is_services || $detail ) {
 		wp_enqueue_style( 'orma-editorial', get_theme_file_uri( '/assets/editorial.css' ), array( 'orma' ), (string) filemtime( get_theme_file_path( '/assets/editorial.css' ) ) );
 	}
 	if ( ( is_home() && ! is_front_page() ) || $is_blog || is_singular( 'post' ) ) {
@@ -27,6 +28,9 @@ function orma_assets() {
 	}
 	if ( $detail ) {
 		wp_enqueue_style( 'orma-redesign', get_theme_file_uri( '/assets/redesign.css' ), array( 'orma-editorial' ), (string) filemtime( get_theme_file_path( '/assets/redesign.css' ) ) );
+	}
+	if ( $is_works ) {
+		wp_enqueue_style( 'orma-works', get_theme_file_uri( '/assets/works.css' ), array( 'orma-editorial' ), (string) filemtime( get_theme_file_path( '/assets/works.css' ) ) );
 	}
 	if ( $is_contacts ) {
 		wp_enqueue_style( 'orma-contacts', get_theme_file_uri( '/assets/contacts.css' ), array( 'orma-editorial' ), (string) filemtime( get_theme_file_path( '/assets/contacts.css' ) ) );
@@ -253,8 +257,32 @@ function orma_has_posts() {
 }
 
 function orma_projects() {
-	return array( 'Orbit', 'Atelier', 'Forma', 'Daily objects', 'Сайт студии', 'Каталог товаров', 'Личный кабинет', 'Сайт сервиса' );
+	// Keep project IDs stable for links from the services and home pages.
+	return array(
+		1 => array( 'Orbit', 'sites wordpress', array( 'Дизайн сайта', 'UX/UI' ), 'Автомобильный сайт: от выбора автомобиля до заявки.' ),
+		2 => array( 'Atelier', 'shops', array( 'Интернет-магазин', 'UX/UI' ), 'Интернет-магазин: каталог, карточка товара и оформление покупки.' ),
+		3 => array( 'Forma', 'sites', array( 'Сайт бренда', 'Арт-дирекшн' ), 'Сайт бренда с продуманной структурой и визуальным стилем.' ),
+		4 => array( 'Daily objects', 'ux', array( 'Цифровой продукт', 'Дизайн-система' ), 'Дизайн-система с едиными правилами и компонентами интерфейса.' ),
+		5 => array( 'Сайт студии', 'sites wordpress', array( 'Дизайн сайта', 'WordPress' ), 'Сайт студии с услугами, портфолио и формой обращения.' ),
+		6 => array( 'Каталог товаров', 'shops wordpress', array( 'Интернет-магазин', 'WooCommerce' ), 'Каталог товаров с удобной навигацией и выбором.' ),
+		7 => array( 'Личный кабинет', 'ux', array( 'UI/UX-дизайн', 'Веб-сервис' ), 'Личный кабинет с понятной навигацией и сценариями работы.' ),
+		8 => array( 'Сайт сервиса', 'sites wordpress', array( 'Дизайн сайта', 'WordPress' ), 'Сайт сервиса с описанием предложения и переходом к заявке.' ),
+	);
 }
+
+function orma_customize_work_covers( $customizer ) {
+	$customizer->add_section( 'orma_work_covers', array( 'title' => 'ORMA — Обложки работ' ) );
+	foreach ( orma_projects() as $id => $project ) {
+		$key = 'orma_project_cover_' . $id;
+		$customizer->add_setting( $key, array( 'sanitize_callback' => 'absint' ) );
+		$customizer->add_control( new WP_Customize_Media_Control( $customizer, $key, array(
+			'section' => 'orma_work_covers',
+			'label' => $project[0],
+			'mime_type' => 'image',
+		) ) );
+	}
+}
+add_action( 'customize_register', 'orma_customize_work_covers' );
 
 function orma_project_url( $index ) {
 	return add_query_arg( 'project', $index, orma_url( 'works' ) );

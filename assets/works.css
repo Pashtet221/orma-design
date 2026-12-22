@@ -1,0 +1,71 @@
+.work-page{background:white}
+.work-page .ed-hero{background:#111;min-height:0;padding:0}
+.work-page .ed-hero:before{display:none}
+.work-page .ed-hero .ed-wrap{min-height:0}
+.work-page .ed-hero header{padding-block:30px}
+.work-wrap{width:89%;max-width:1280px;margin:auto}
+.work-intro{
+ display:grid;align-items:center;min-height:402px;padding:60px 0;color:white;
+ background:radial-gradient(ellipse 85% 155% at 66% 24%,#000306 4%,#180411 23%,#4a0e31 46%,transparent 80%),
+ linear-gradient(32deg,#ffb5ee 1%,#a04b85 23%,#72224c 48%,#340523 80%)
+}
+.work-intro h1{font-size:clamp(40px,3.8vw,55px);letter-spacing:-.025em;line-height:1.12}
+.work-intro p{font-size:20px;color:#fff;line-height:1.45;margin-top:20px}
+#portfolio{padding:50px 0 96px}
+.work-filters,.work-tags,.work-pages{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.work-filters{margin-bottom:36px}
+.work-filters a,.work-tags span{background:#e8e8e8;border-radius:40px;letter-spacing:0}
+.work-filters a{padding:0 36px;font-size:14px;line-height:44px;transition:background .24s,color .24s}
+.work-filters a:hover{background:#d6d6d6}
+.work-filters a[aria-current],.work-pages .current,.work-pages a:hover{background:#181818;color:white}
+.work-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:94px 28px}
+.work-cover{background:#bfbfbf;border-radius:8px;overflow:hidden;aspect-ratio:4/3}
+.work-page .work-cover img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.25,1)}
+.work-card h2{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:20px 12px 14px 0;font-size:26px;letter-spacing:-.02em;line-height:1.2}
+.work-card h2 span{transition:transform .3s}
+.work-card:is(:hover,:focus-visible) h2 span{transform:translate(4px,-4px)}
+.work-card:is(:hover,:focus-visible) img{transform:scale(1.055)}
+.work-tags{gap:8px}
+.work-tags span{padding:9px 14px;font-size:12px;color:#444}
+.work-card p{font-size:16px;line-height:1.5;color:#414141;margin-top:16px}
+.work-pages{justify-content:center;margin-top:64px}
+.work-pages>*{width:48px;height:48px;display:grid;place-items:center;border-radius:50%}
+.work-contact{
+ padding:72px 0;color:white;
+ background:radial-gradient(ellipse 94% 175% at 68% 14%,#000103 4%,#090e2e 37%,#26367d 60%,transparent 88%),
+ linear-gradient(32deg,#c6cdff,#586abc 28%,#060a21 78%)
+}
+.work-contact .ed-wrap{display:flex;justify-content:space-between;align-items:center;gap:28px}
+.work-contact h2{font-size:clamp(42px,4.45vw,64px);letter-spacing:-.035em}
+.work-contact .ed-pill{min-width:280px;min-height:46px}
+.work-contact p{color:#ccc;font-size:16px;line-height:1.5;margin-top:24px}
+.work-page .orma-editor-content{max-width:940px;margin:auto;padding:64px 20px}
+.work-page .orma-editor-content h1,.work-page .orma-editor-content p{margin:24px 0}
+@media(max-width:980px){
+ .work-filters a{padding-inline:22px}
+ .work-grid{row-gap:52px}
+}
+@media(max-width:760px){
+ .work-page .ed-hero header{padding-block:14px}
+ .work-wrap{width:calc(100% - 40px)}
+ .work-intro{min-height:330px;background-size:145% 100%;background-position:60% center}
+ .work-intro h1{font-size:clamp(32px,8.5vw,42px);text-wrap:balance}
+ .work-intro br{display:none}
+ .work-intro p{font-size:17px}
+ #portfolio{padding:32px 0 64px}
+ .work-filters{gap:8px;margin-bottom:26px}
+ .work-filters a{padding-inline:15px;font-size:13px;line-height:40px}
+ .work-grid{grid-template-columns:1fr;gap:40px}
+ .work-card h2{font-size:23px;margin:16px 4px 12px 0}
+ .work-tags{gap:6px}
+ .work-tags span{font-size:11px;padding:7px 10px}
+ .work-card p{margin-top:12px}
+ .work-contact{padding:48px 0}
+ .work-contact .ed-wrap{flex-direction:column;align-items:start}
+ .work-contact h2{font-size:clamp(32px,8.6vw,42px)}
+ .work-contact .ed-wrap>div,.work-contact .ed-pill{width:100%;min-width:0}
+ .work-contact p{text-align:center;color:white;margin-top:18px}
+}
+@media(prefers-reduced-motion:reduce){
+ .work-card:is(:hover,:focus-visible) :is(img,h2 span),.work-page .ed-pill:hover{transform:none}
+}
