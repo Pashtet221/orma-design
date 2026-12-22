@@ -48,33 +48,53 @@ document.querySelectorAll('.orma-portfolio').forEach((portfolio) => {
     });
 });
 
-// Keep native details semantics while animating both opening and closing.
-document.querySelectorAll('.orma-faq, .orma-service-faq').forEach((details) => {
-    const summary = details.querySelector('summary');
-    let animation;
-    let expanded = details.open;
-    summary.addEventListener('click', (event) => {
-        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-        event.preventDefault();
-        const start = details.getBoundingClientRect().height;
-        animation?.cancel();
-        expanded = !expanded;
-        details.open = true;
-        details.style.height = '';
-        const end = expanded ? details.getBoundingClientRect().height : summary.getBoundingClientRect().height
-            + parseFloat(getComputedStyle(details).paddingTop) + parseFloat(getComputedStyle(details).paddingBottom)
-            + parseFloat(getComputedStyle(details).borderTopWidth) + parseFloat(getComputedStyle(details).borderBottomWidth);
-        details.style.overflow = 'hidden';
-        animation = details.animate({ height: [start + 'px', end + 'px'] }, {
-            duration: 360, easing: 'cubic-bezier(.22, 1, .36, 1)',
-        });
+// Fallback for browsers without native details height transitions.
+if (!CSS.supports('selector(details::details-content)') || !CSS.supports('interpolate-size: allow-keywords')) {
+    const running = new WeakMap();
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+
+    function slideDetails(item, expand) {
+        const start = item.getBoundingClientRect().height;
+        const previous = running.get(item);
+        previous?.animation.cancel();
+        const group = previous?.group ?? item.getAttribute('name');
+        // Keep the outgoing answer visible until it has finished collapsing.
+        if (group) item.removeAttribute('name');
+        item.open = expand;
+        const end = item.getBoundingClientRect().height;
+        item.open = true;
+        const animation = item.animate([
+            { height: start + 'px', overflow: 'hidden' },
+            { height: end + 'px', overflow: 'hidden' }
+        ], { duration: 340, easing: 'cubic-bezier(.22, 1, .36, 1)' });
+        running.set(item, { animation, expand, group });
         animation.onfinish = () => {
-            details.open = expanded;
-            details.style.overflow = '';
-            animation = null;
+            if (running.get(item)?.animation !== animation) return;
+            item.open = expand;
+            if (group) item.setAttribute('name', group);
+            running.delete(item);
         };
+    }
+
+    document.addEventListener('click', event => {
+        const summary = event.target.closest('details > summary');
+        if (!summary || event.defaultPrevented || reduced.matches || event.target.closest('a,button,input,select,textarea')) return;
+        const item = summary.parentElement;
+        const state = running.get(item);
+        const expand = !(state?.expand ?? item.open);
+        const group = state?.group ?? item.getAttribute('name');
+        event.preventDefault();
+        if (expand && group) {
+            document.querySelectorAll('details[open]').forEach(other => {
+                const active = running.get(other);
+                if (other !== item && (active?.group ?? other.getAttribute('name')) === group && active?.expand !== false) {
+                    slideDetails(other, false);
+                }
+            });
+        }
+        slideDetails(item, expand);
     });
-});
+}
 
 // Native swipe and scroll snap on the mobile home; desktop accordion stays intact.
 document.querySelectorAll('.orma-home .orma-portfolio, .orma-home .v2-articles').forEach((track) => {

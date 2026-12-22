@@ -111,10 +111,11 @@
  .ed-hero .ed-wrap{display:flex;flex-direction:column;min-height:634px}
  .ed-hero header{position:relative;padding-top:16px}
  .ed-hero header img{width:108px;height:auto}
- .ed-hero header .ed-pill,.ed-hero .orma-menu-items{display:none}
+ .ed-hero header .ed-pill{display:none}
  .ed-hero .orma-menu-toggle{display:flex;align-items:center;justify-content:end;gap:12px;width:auto;padding:0;border:0;background:none;color:white;font:500 15px Inter;cursor:pointer}
  .ed-hero .orma-menu-toggle:after{content:"";width:16px;height:12px;border-block:1.5px solid;background:linear-gradient(currentColor,currentColor) center/100% 1.5px no-repeat}
- .ed-hero .orma-menu-toggle[aria-expanded=true]+.orma-menu-items{display:grid;position:absolute;inset:calc(100% + 6px) 0 auto;z-index:2;grid-template-columns:1fr;gap:0;padding:12px 22px;background:#191919;border-radius:20px}
+ .ed-hero .orma-menu-toggle[aria-expanded=false]+.orma-menu-items{visibility:hidden;pointer-events:none;opacity:0;clip-path:inset(0 0 100%);transition-delay:0s,0s,var(--menu-delay,0s)}
+ .ed-hero .orma-menu-items{display:grid;position:absolute;inset:calc(100% + 6px) 0 auto;z-index:2;grid-template-columns:1fr;gap:0;padding:12px 22px;background:#191919;border-radius:20px}
  .ed-hero .orma-menu-items a{padding:14px 0}
  .ed-hero h1{font-size:clamp(38px,12.3vw,64px);line-height:1.15;margin:68px 0 12px}
  .ed-hero p{margin:0 0 40px;max-width:340px;color:white;font-size:16.5px}
