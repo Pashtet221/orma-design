@@ -79,6 +79,7 @@ function orma_service_forms() {
 		'orma_redesign'   => 'redesign',
 		'orma_app_design' => 'app-design',
 		'orma_shop_design' => 'shop-design',
+		'orma_service'     => 'service',
 	);
 }
 
@@ -94,7 +95,8 @@ function orma_service_detail() {
 
 function orma_render( $template ) {
 	if ( 'service' === $template ) {
-		$template = orma_service_detail() ?: 'service';
+		$detail = orma_service_detail();
+		$template = 'service' === $detail ? 'site-design' : ( $detail ?: 'service' );
 	}
 	get_header();
 	get_template_part( 'templates/' . $template );

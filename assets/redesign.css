@@ -100,11 +100,20 @@
  radial-gradient(ellipse 55% 115% at 66% 113%,#922c56aa,transparent 90%),
  linear-gradient(110deg,#383854,#302137 35%,#754f8a 100%)
 }
-:is(.app-design,.shop-design) .rd-contact .orma-form-status{color:var(--rd-pressed)}
+:is(.app-design,.shop-design,.service-detail.service) .rd-contact .orma-form-status{color:var(--rd-pressed)}
 @media(min-width:761px){
- :is(.app-design,.shop-design) .rd-stages{margin-bottom:103px}
- :is(.app-design,.shop-design) .rd-stages li{min-height:103px}
+ :is(.app-design,.shop-design,.service-detail.service) .rd-stages{margin-bottom:103px}
+ :is(.app-design,.shop-design,.service-detail.service) .rd-stages li{min-height:103px}
 }
 @media(max-width:760px){
- :is(.app-design,.shop-design) h1{font-size:clamp(32px,9vw,42px);text-wrap:balance}
+ :is(.app-design,.shop-design,.service-detail.service) h1{font-size:clamp(32px,9vw,42px);text-wrap:balance}
 }
+
+.service-detail.service{--rd-accent:#08764f;--rd-pressed:#055639}
+.service-detail.service .rd-gradient{
+ background-image:
+ radial-gradient(ellipse 68% 160% at 63% 74%,#09c77b 0%,#00a964aa 43%,transparent 80%),
+ radial-gradient(ellipse 49% 110% at 28% 105%,#8aa733,transparent 84%),
+ linear-gradient(115deg,#0c2c16,#136331 55%,#003825)
+}
+.service-detail.service .rd-intro .ed-pill{min-width:246px}
