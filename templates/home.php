@@ -8,10 +8,10 @@ $services = array(
 	'app-design'  => array( 'Дизайн приложений и сервисов', 'Мобильные приложения, личные кабинеты, дашборды' ),
 );
 $steps = array(
-	'Обсуждение' => 'Цели, задачи и сроки',
-	'Прототип'   => 'Структура и сценарии',
-	'Дизайн'     => 'Визуал и адаптивы',
-	'Передача'   => 'Макеты для разработки',
+	'Обсуждение' => array( 'Цели, задачи и сроки', 'Цели, задачи и сроки проекта' ),
+	'Прототип'   => array( 'Структура и сценарии', 'Выстраиваю структуру и сценарии' ),
+	'Дизайн'     => array( 'Визуал и адаптивы', 'Создаю визуал и согласовываю детали' ),
+	'Передача'   => array( 'Макеты для разработки', 'Передаю макеты для разработки' ),
 );
 $questions = array(
 	'Чем дизайн сайта отличается от дизайна интернет-магазина?' => 'В интернет-магазине дополнительно прорабатываю каталог, карточки товаров, корзину и оформление заказа.',
@@ -28,13 +28,16 @@ $questions = array(
 			<header>
 				<?php get_template_part( 'template-parts/brand' ); ?>
 				<nav aria-label="Основная навигация">
-					<?php foreach ( array( 'works'=>'Работы', 'services'=>'Услуги', 'blog'=>'Блог', 'contacts'=>'Контакты' ) as $slug => $label ) : ?>
-						<a href="<?php echo esc_url( orma_url( $slug ) ); ?>"><?php echo esc_html( $label ); ?></a>
-					<?php endforeach; ?>
+					<button class="orma-menu-toggle" type="button" aria-expanded="false" aria-controls="ed-menu">Меню</button>
+					<div class="orma-menu-items" id="ed-menu">
+						<?php foreach ( array( 'works'=>'Работы', 'services'=>'Услуги', 'blog'=>'Блог', 'contacts'=>'Контакты' ) as $slug => $label ) : ?>
+							<a href="<?php echo esc_url( orma_url( $slug ) ); ?>"><?php echo esc_html( $label ); ?></a>
+						<?php endforeach; ?>
+					</div>
 				</nav>
 				<a class="ed-pill" href="<?php echo esc_url( $contact ); ?>">Обсудить проект ↗</a>
 			</header>
-			<h1>Дизайн для людей<br>Решение для бизнеса</h1>
+			<h1>Дизайн <br class="ed-mobile">для людей<br>Решение для <br class="ed-mobile">бизнеса</h1>
 			<p>Проектирую сайты и интернет-магазины с вниманием<br> к эстетике, логике и удобству каждой детали.</p>
 			<div class="ed-actions">
 				<a class="ed-pill" href="<?php echo esc_url( $contact ); ?>">Обсудить проект ↗</a>
@@ -85,8 +88,12 @@ $questions = array(
 		<section id="orma-process">
 			<h2>От идеи до результата</h2>
 			<ol>
-				<?php foreach ( $steps as $name => $description ) : ?>
-					<li><h3><?php echo esc_html( $name ); ?></h3><p><?php echo esc_html( $description ); ?></p></li>
+				<?php foreach ( $steps as $name => list( $desktop, $mobile ) ) : ?>
+					<li>
+						<h3><?php echo esc_html( $name ); ?></h3>
+						<p class="ed-desktop"><?php echo esc_html( $desktop ); ?></p>
+						<p class="ed-mobile"><?php echo esc_html( $mobile ); ?></p>
+					</li>
 				<?php endforeach; ?>
 			</ol>
 		</section>
