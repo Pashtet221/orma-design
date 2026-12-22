@@ -74,9 +74,17 @@ function orma_url( $slug = '' ) {
 	return $page && 'publish' === $page->post_status ? get_permalink( $page ) : home_url( '/' . $slug . '/' );
 }
 
+function orma_service_forms() {
+	return array(
+		'orma_redesign'   => 'redesign',
+		'orma_app_design' => 'app-design',
+		'orma_shop_design' => 'shop-design',
+	);
+}
+
 function orma_service_detail() {
 	$ids = get_option( 'orma_page_ids', array() );
-	foreach ( array( 'redesign', 'app-design' ) as $slug ) {
+	foreach ( orma_service_forms() as $slug ) {
 		if ( is_page( $slug ) || ( ! empty( $ids[ $slug ] ) && is_page( (int) $ids[ $slug ] ) ) ) {
 			return $slug;
 		}
@@ -135,7 +143,7 @@ function orma_send_contact() {
 	$name = sanitize_text_field( $values['name'] );
 	$contact = sanitize_text_field( $values['contact'] );
 	$action = sanitize_key( $_POST['action'] ?? '' );
-	$services = array( 'orma_redesign' => 'redesign', 'orma_app_design' => 'app-design' );
+	$services = orma_service_forms();
 	$service = $services[ $action ] ?? '';
 	$topic = $service ? orma_pages()[ $service ][0] : sanitize_text_field( $values['topic'] );
 	$message = sanitize_textarea_field( $values['message'] );
@@ -155,10 +163,11 @@ function orma_send_contact() {
 	wp_safe_redirect( add_query_arg( 'orma_form', $status, $return ) . '#orma-form', 303 );
 	exit;
 }
-add_action( 'admin_post_nopriv_orma_app_design', 'orma_send_contact' );
-add_action( 'admin_post_orma_app_design', 'orma_send_contact' );
-add_action( 'admin_post_nopriv_orma_redesign', 'orma_send_contact' );
-add_action( 'admin_post_orma_redesign', 'orma_send_contact' );
+foreach ( array_keys( orma_service_forms() ) as $orma_action ) {
+	add_action( 'admin_post_nopriv_' . $orma_action, 'orma_send_contact' );
+	add_action( 'admin_post_' . $orma_action, 'orma_send_contact' );
+}
+unset( $orma_action );
 add_action( 'admin_post_nopriv_orma_contact', 'orma_send_contact' );
 add_action( 'admin_post_orma_contact', 'orma_send_contact' );
 

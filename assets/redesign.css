@@ -93,11 +93,18 @@
  radial-gradient(ellipse 49% 150% at 46% 100%,#7569c4,transparent 80%),
  linear-gradient(105deg,#28233f 6%,#393769 40%,#165492 76%,#202445)
 }
-.app-design .rd-contact .orma-form-status{color:var(--rd-pressed)}
+.shop-design{--rd-accent:#6942bf;--rd-pressed:#49298e}
+.shop-design .rd-gradient{
+ background-image:
+ radial-gradient(ellipse 62% 160% at 72% -16%,#997afe,transparent 70%),
+ radial-gradient(ellipse 55% 115% at 66% 113%,#922c56aa,transparent 90%),
+ linear-gradient(110deg,#383854,#302137 35%,#754f8a 100%)
+}
+:is(.app-design,.shop-design) .rd-contact .orma-form-status{color:var(--rd-pressed)}
 @media(min-width:761px){
- .app-design .rd-stages{margin-bottom:103px}
- .app-design .rd-stages li{min-height:103px}
+ :is(.app-design,.shop-design) .rd-stages{margin-bottom:103px}
+ :is(.app-design,.shop-design) .rd-stages li{min-height:103px}
 }
 @media(max-width:760px){
- .app-design h1{font-size:clamp(32px,9vw,42px);text-wrap:balance}
+ :is(.app-design,.shop-design) h1{font-size:clamp(32px,9vw,42px);text-wrap:balance}
 }
