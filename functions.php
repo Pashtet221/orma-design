@@ -17,14 +17,14 @@ function orma_assets() {
 	wp_enqueue_script( 'orma', get_theme_file_uri( '/assets/theme.js' ), array(), (string) filemtime( get_theme_file_path( '/assets/theme.js' ) ), true );
 	$is_blog = is_page( 'blog' ) || is_page_template( 'page-templates/blog.php' );
 	$is_services = is_page( 'services' ) || is_page_template( 'page-templates/services.php' );
-	if ( is_front_page() ) {
+	if ( is_front_page() || $is_services ) {
 		wp_enqueue_style( 'orma-editorial', get_theme_file_uri( '/assets/editorial.css' ), array( 'orma' ), (string) filemtime( get_theme_file_path( '/assets/editorial.css' ) ) );
 	}
-	if ( ( is_home() && ! is_front_page() ) || $is_services || $is_blog || is_singular( 'post' ) ) {
+	if ( ( is_home() && ! is_front_page() ) || $is_blog || is_singular( 'post' ) ) {
 		wp_enqueue_style( 'orma-home', get_theme_file_uri( '/assets/home.css' ), array( 'orma' ), (string) filemtime( get_theme_file_path( '/assets/home.css' ) ) );
 	}
 	if ( $is_services ) {
-		wp_enqueue_style( 'orma-services', get_theme_file_uri( '/assets/services.css' ), array( 'orma-home' ), (string) filemtime( get_theme_file_path( '/assets/services.css' ) ) );
+		wp_enqueue_style( 'orma-services', get_theme_file_uri( '/assets/services.css' ), array( 'orma-editorial' ), (string) filemtime( get_theme_file_path( '/assets/services.css' ) ) );
 	}
 	if ( is_singular( 'post' ) ) {
 		wp_enqueue_style( 'orma-article', get_theme_file_uri( '/assets/article.css' ), array( 'orma-home' ), (string) filemtime( get_theme_file_path( '/assets/article.css' ) ) );

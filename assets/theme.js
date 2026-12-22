@@ -167,3 +167,13 @@ document.querySelectorAll('.ed-reading').forEach(section => {
         });
     });
 });
+
+const serviceSteps = document.querySelector('.directions #orma-process ol');
+if (serviceSteps && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const observer = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) return;
+        serviceSteps.classList.add('is-visible');
+        observer.disconnect();
+    }, {threshold: 0.15});
+    observer.observe(serviceSteps);
+}

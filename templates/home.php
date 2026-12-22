@@ -13,30 +13,11 @@ $steps = array(
 	'Дизайн'     => array( 'Визуал и адаптивы', 'Создаю визуал и согласовываю детали' ),
 	'Передача'   => array( 'Макеты для разработки', 'Передаю макеты для разработки' ),
 );
-$questions = array(
-	'Чем дизайн сайта отличается от дизайна интернет-магазина?' => 'В интернет-магазине дополнительно прорабатываю каталог, карточки товаров, корзину и оформление заказа.',
-	'Можно ли обновить существующий сайт?' => 'Да. Можно сохранить привычную структуру сайта и обновить отдельные страницы или спроектировать сайт заново.',
-	'Что я получу в результате работы?' => 'Вы получите макеты в Figma, адаптивные версии и материалы для передачи разработчику.',
-	'Сколько стоит дизайн и от чего зависит срок?' => 'Стоимость и сроки зависят от числа страниц и сложности сценариев. После обсуждения задачи я предложу подходящий формат работы.',
-	'Как проходит согласование и внесение правок?' => 'Показываю решения по этапам, собираю ваши комментарии и вношу согласованные изменения перед переходом к следующему этапу.',
-	'Как начать сотрудничество?' => 'Напишите мне о задаче через форму на странице контактов или в мессенджере.',
-);
 ?>
 <main class="editorial">
 	<section id="orma-top" class="ed-hero">
 		<div class="ed-wrap">
-			<header>
-				<?php get_template_part( 'template-parts/brand' ); ?>
-				<nav aria-label="Основная навигация">
-					<button class="orma-menu-toggle" type="button" aria-expanded="false" aria-controls="ed-menu">Меню</button>
-					<div class="orma-menu-items" id="ed-menu">
-						<?php foreach ( array( 'works'=>'Работы', 'services'=>'Услуги', 'blog'=>'Блог', 'contacts'=>'Контакты' ) as $slug => $label ) : ?>
-							<a href="<?php echo esc_url( orma_url( $slug ) ); ?>"><?php echo esc_html( $label ); ?></a>
-						<?php endforeach; ?>
-					</div>
-				</nav>
-				<a class="ed-pill" href="<?php echo esc_url( $contact ); ?>">Обсудить проект ↗</a>
-			</header>
+			<?php get_template_part( 'template-parts/editorial-header' ); ?>
 			<h1>Дизайн <br class="ed-mobile">для людей<br>Решение для <br class="ed-mobile">бизнеса</h1>
 			<p>Проектирую сайты и интернет-магазины с вниманием<br> к эстетике, логике и удобству каждой детали.</p>
 			<div class="ed-actions">
@@ -97,17 +78,7 @@ $questions = array(
 				<?php endforeach; ?>
 			</ol>
 		</section>
-		<section class="ed-faq">
-			<div><h2>Часто задаваемые вопросы</h2><p>Ответы на вопросы о дизайне,<br> сроках и сотрудничестве.</p></div>
-			<div>
-				<?php foreach ( $questions as $question => $answer ) : ?>
-					<details name="orma-questions" <?php echo array_key_first( $questions ) === $question ? 'open' : ''; ?>>
-						<summary><?php echo esc_html( $question ); ?></summary>
-						<p><?php echo esc_html( $answer ); ?></p>
-					</details>
-				<?php endforeach; ?>
-			</div>
-		</section>
+		<?php get_template_part( 'template-parts/editorial-faq' ); ?>
 		<section class="ed-reading">
 			<div class="ed-row">
 				<h2>Читайте также</h2>
