@@ -27,9 +27,6 @@ $current = max( 1, min( $current, $total ) );
 $page_url = $current > 1 ? add_query_arg( 'work_page', $current, $list_url ) : $list_url;
 ?>
 <div class="editorial work-page">
-	<div class="ed-hero" id="orma-top">
-		<div class="ed-wrap"><?php get_template_part( 'template-parts/editorial-header' ); ?></div>
-	</div>
 	<?php if ( $selected ) : ?>
 		<?php get_template_part( 'template-parts/project', null, array(
 			'name' => $selected[0],

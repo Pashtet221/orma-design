@@ -1,11 +1,4 @@
-  <header class="orma-layout-2 orma-row orma-width orma-header" data-node="65:305" id="orma-top">
-    <?php get_template_part( 'template-parts/brand' ); ?>
-    <nav class="orma-layout-7 orma-row orma-width orma-nav" data-node="65:312" aria-label="Основная навигация">
-<button class="orma-menu-toggle" type="button" aria-expanded="false" aria-controls="orma-menu" aria-label="Открыть меню"><span></span><span></span><span></span></button><div class="orma-menu-items" id="orma-menu">      <a class="orma-layout-8 orma-link" data-node="65:313" href="<?php echo esc_url( orma_url( "works" ) ); ?>">Работы</a>
-      <a class="orma-layout-8 orma-link" data-node="65:314" href="<?php echo esc_url( orma_url( "services" ) ); ?>">Услуги</a>
-      <a class="orma-layout-8 orma-link" data-node="65:315" href="<?php echo esc_url( orma_url( "about" ) ); ?>">Обо мне</a>
-      <a class="orma-layout-8" data-node="65:316" href="<?php echo esc_url(orma_url("process")); ?>">Процесс</a>
-      <a class="orma-layout-8 orma-link" data-node="65:317" href="<?php echo esc_url( orma_url( "contacts" ) ); ?>">Контакты</a><a class="orma-layout-8 orma-link" href="<?php echo esc_url(orma_url('blog')); ?>">Блог</a></div>
-    </nav>
-    <a class="orma-layout-9 orma-row orma-width orma-height orma-link" data-node="65:318" href="<?php echo esc_url( orma_url( "contacts" ) ); ?>">      <p class="orma-layout-10" data-node="I65:318;76:4962">Обсудим проект ↗</p></a>
-  </header>
+<?php defined( 'ABSPATH' ) || exit; ?>
+<div class="orma-topbar" id="orma-top">
+	<?php get_template_part( 'template-parts/editorial-header', null, $args ); ?>
+</div>

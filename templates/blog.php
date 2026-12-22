@@ -17,7 +17,6 @@ $listing = new WP_Query($query_args);
 $blog_url = orma_url('blog');
 ?>
 <div class="orma-layout orma-home-v2 orma-blog-v2">
-<?php get_template_part('template-parts/site-header'); ?>
 <main>
 <section class="blog-intro"><h1>О дизайне сайтов<br>и интерфейсов</h1><p>Заметки о UX/UI, визуальном дизайне и процессе проектирования — от идеи до готового интерфейса.</p></section>
 <?php if ($featured) : $featured_categories = get_the_category($featured->ID); ?>

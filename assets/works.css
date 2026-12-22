@@ -1,8 +1,4 @@
 .work-page{background:white}
-.work-page .ed-hero{background:#111;min-height:0;padding:0}
-.work-page .ed-hero:before{display:none}
-.work-page .ed-hero .ed-wrap{min-height:0}
-.work-page .ed-hero header{padding-block:30px}
 .work-wrap{width:89%;max-width:1280px;margin:auto}
 .work-intro{
  display:grid;align-items:center;min-height:402px;padding:60px 0;color:white;
@@ -46,7 +42,6 @@
  .work-grid{row-gap:52px}
 }
 @media(max-width:760px){
- .work-page .ed-hero header{padding-block:14px}
  .work-wrap{width:calc(100% - 40px)}
  .work-intro{min-height:330px;background-size:145% 100%;background-position:60% center}
  .work-intro h1{font-size:clamp(32px,8.5vw,42px);text-wrap:balance}

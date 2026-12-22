@@ -1,16 +1,5 @@
 <?php defined('ABSPATH') || exit; ?>
 <div class="orma-layout-460 orma-layout orma-service" data-node="103:314">
-  <header class="orma-layout-461 orma-row orma-positioned orma-width orma-header" data-node="103:315" id="orma-top">
-    <?php get_template_part( 'template-parts/brand' ); ?>
-    <nav class="orma-layout-7 orma-row orma-width orma-nav" data-node="103:322" aria-label="Основная навигация">
-<button class="orma-menu-toggle" type="button" aria-expanded="false" aria-controls="orma-menu" aria-label="Открыть меню"><span></span><span></span><span></span></button><div class="orma-menu-items" id="orma-menu">      <a class="orma-layout-8 orma-link" data-node="103:323" href="<?php echo esc_url( orma_url( "works" ) ); ?>">Работы</a>
-      <a class="orma-layout-8 orma-link" data-node="103:324" href="<?php echo esc_url( orma_url( "services" ) ); ?>">Услуги</a>
-      <a class="orma-layout-8 orma-link" data-node="103:325" href="<?php echo esc_url( orma_url( "about" ) ); ?>">Обо мне</a>
-      <a class="orma-layout-8" data-node="103:326" href="<?php echo esc_url(orma_url("process")); ?>">Процесс</a>
-      <a class="orma-layout-8 orma-link" data-node="103:327" href="<?php echo esc_url( orma_url( "contacts" ) ); ?>">Контакты</a><a class="orma-layout-8 orma-link" href="<?php echo esc_url(orma_url('blog')); ?>">Блог</a></div>
-    </nav>
-    <a class="orma-layout-9 orma-row orma-width orma-height orma-link" data-node="103:328" href="<?php echo esc_url( orma_url( "contacts" ) ); ?>">      <p class="orma-layout-10" data-node="I103:328;76:4962">Обсудим проект ↗</p></a>
-  </header>
   <section class="orma-layout-462 orma-positioned orma-width orma-height orma-section" data-node="103:329">
     <div class="orma-layout-223 orma-positioned orma-art" aria-hidden="true">
       <div class="orma-layout-387 orma-positioned"></div>

@@ -5,11 +5,6 @@ $privacy = get_privacy_policy_url();
 $terms = get_page_by_path( 'user-agreement' ) ?: get_page_by_path( 'polzovatelskoe-soglashenie' );
 ?>
 <main class="editorial service-detail <?php echo esc_attr( $args['slug'] ); ?>">
-	<div class="ed-hero" id="orma-top">
-		<div class="ed-wrap">
-			<?php get_template_part( 'template-parts/editorial-header', null, array( 'contact' => '#orma-form' ) ); ?>
-		</div>
-	</div>
 	<section class="rd-gradient rd-intro">
 		<div class="ed-wrap">
 			<h1><?php echo esc_html( $args['title'] ); ?></h1>

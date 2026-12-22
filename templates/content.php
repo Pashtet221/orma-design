@@ -1,6 +1,5 @@
 <?php defined( 'ABSPATH' ) || exit; ?>
 <div class="orma-layout orma-content">
-	<?php get_template_part( 'template-parts/site-header' ); ?>
 	<main class="orma-editor-content">
 		<?php if ( is_404() ) : ?>
 			<h1>Страница не найдена</h1>

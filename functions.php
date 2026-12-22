@@ -107,6 +107,12 @@ function orma_render( $template ) {
 		$template = 'service' === $detail ? 'site-design' : ( $detail ?: 'service' );
 	}
 	get_header();
+	if ( ! in_array( $template, array( 'home', 'services' ), true ) ) {
+		$has_form = 'contacts' === $template || orma_service_detail();
+		get_template_part( 'template-parts/site-header', null, array(
+			'contact' => $has_form ? '#orma-form' : orma_url( 'contacts' ),
+		) );
+	}
 	get_template_part( 'templates/' . $template );
 	get_footer();
 }

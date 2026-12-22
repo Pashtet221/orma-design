@@ -1,6 +1,5 @@
 <?php defined( 'ABSPATH' ) || exit; ?>
 <div class="orma-layout orma-home-v2 orma-post-v2">
-<?php get_template_part( 'template-parts/site-header' ); ?>
 <main>
 <?php while ( have_posts() ) : the_post();
 $categories = get_the_category();

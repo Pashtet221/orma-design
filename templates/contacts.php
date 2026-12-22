@@ -15,11 +15,6 @@ $steps = array(
 $privacy = get_privacy_policy_url();
 ?>
 <main class="editorial contact-page">
-	<div class="ed-hero" id="orma-top">
-		<div class="ed-wrap">
-			<?php get_template_part( 'template-parts/editorial-header', null, array( 'contact' => '#orma-form' ) ); ?>
-		</div>
-	</div>
 	<section class="contact-band">
 		<div class="ed-wrap">
 			<div class="contact-intro">
