@@ -1,0 +1,76 @@
+.contact-page .ed-hero{min-height:0;background:#111;padding:0}
+.contact-page .ed-hero:before{display:none}
+.contact-page .ed-hero .ed-wrap{min-height:0}
+.contact-page .ed-hero header{padding-block:30px}
+.contact-band{
+ background:
+ radial-gradient(ellipse 97% 145% at 79% -5%,#adb6f9 0%,#899ae4 20%,#5968ad 37%,#293a81 60%,transparent 94%),
+ linear-gradient(25deg,#000205,#0f1749 53%,#182560);
+}
+.contact-band .ed-wrap{display:grid;grid-template-columns:1fr min(51%,600px);gap:5%;align-items:center;min-height:680px;padding-block:64px}
+.contact-intro{color:#fff}
+.contact-intro h1{font-size:32px;line-height:1.3;letter-spacing:-.02em}
+.contact-intro p{margin:8px 0 32px;font-size:18px;line-height:1.55;color:inherit}
+.contact-intro ul{display:grid;gap:16px;margin:0;padding:0;list-style:none}
+.contact-intro a{display:flex;align-items:center;gap:16px;width:fit-content;font-size:22px;font-weight:500}
+.contact-intro span{display:grid;place-items:center;width:48px;height:48px;border-radius:12px;background:#ffffff18;color:#ffffffbf;transition:transform .3s,color .3s,background .3s}
+.contact-intro a:is(:hover,:focus-visible) span{transform:rotate(-9deg);color:white;background:#ffffff38}
+.contact-band form{display:grid;grid-template-columns:100%;gap:15px;padding:24px;background:#fff;border:1px solid #dadcd7;border-radius:20px;color:#343a37;font-size:14px;letter-spacing:0;scroll-margin-top:20px}
+.contact-band h2{color:#191b1b;font-size:24px;letter-spacing:-.02em;line-height:1.3}
+.contact-band label{line-height:1.35;font-weight:500}
+.contact-band label [aria-hidden]{color:#cd1038}
+.contact-band :where(input:not([type=checkbox],[hidden]),textarea){
+ display:block;width:100%;min-width:0;margin-top:6px;padding:12px;height:50px;border-radius:10px;
+ border:1px solid #d7dad4;background:white;color:#171919;font:400 16px/1.4 Inter,Arial,sans-serif
+}
+.contact-band form textarea{height:100px;resize:vertical}
+.contact-band :is(input,textarea)::placeholder{color:#646b68}
+.contact-band button{justify-self:start;display:flex;align-items:center;gap:10px;padding:0 22px;height:46px;border:0;border-radius:32px;background:#191b1b;color:white;font:500 16px Inter,Arial,sans-serif;cursor:pointer;transition:background .3s}
+.contact-band button span{transition:transform .3s}
+.contact-band button:is(:hover,:focus-visible){background:#374b9d}
+.contact-band button:is(:hover,:focus-visible) span{transform:translate(3px,-3px)}
+.contact-band form :focus-visible{outline:2px solid #374b9d;outline-offset:2px}
+.contact-band .contact-consent{display:flex;gap:8px;font-size:12px;font-weight:400}
+.contact-consent input{flex:none;width:16px;height:16px;margin:0;accent-color:#374b9d}
+.contact-consent a{text-decoration:underline;text-underline-offset:2px}
+.contact-band .orma-form-status{--u:1.15px;color:#263a8a}
+.contact-page #orma-process{padding:52px 0 94px;text-align:center}
+.contact-page #orma-process h2{font-size:52px}
+.contact-page #orma-process ol{margin-top:92px}
+.contact-page #orma-process ol:before{top:48px;left:14%;right:14%;background:#dedfdf}
+.contact-page #orma-process li{width:27%;--turn:-9deg;--shade:#bce89d}
+.contact-page #orma-process li:nth-child(2){--turn:9deg;--shade:#bdabff}
+.contact-page #orma-process li:last-child{--shade:#f1b5cc}
+.contact-page #orma-process li:before{width:96px;height:96px;font-size:40px;border-radius:24px;margin-bottom:48px;box-shadow:inset 1px 1px 2px white}
+.contact-page #orma-process h3{font-size:26px;letter-spacing:-.03em}
+.contact-page #orma-process p{font-size:19px;line-height:1.45;text-wrap:balance;max-width:290px;margin:12px auto 0}
+@media(max-width:900px){
+ .contact-band .ed-wrap{grid-template-columns:1fr 55%;gap:4%}
+ .contact-intro p br{display:none}
+ .contact-page #orma-process h3{font-size:21px}
+ .contact-page #orma-process p{font-size:16px}
+}
+@media(max-width:760px){
+ .contact-page .ed-hero header{padding-block:14px}
+ .contact-band{background:linear-gradient(145deg,#070c2b,#253778 44%,#9faef4)}
+ .contact-band .ed-wrap{grid-template-columns:100%;gap:36px;padding-block:44px}
+ .contact-intro h1{font-size:clamp(27px,7vw,32px)}
+ .contact-intro p{font-size:16px;margin-bottom:24px;max-width:350px}
+ .contact-intro ul{grid-template-columns:1fr 1fr;gap:12px}
+ .contact-intro a{font-size:16px;gap:9px;min-height:44px}
+ .contact-intro span{width:38px;height:38px}
+ .contact-intro svg{width:23px}
+ .contact-band form{padding:18px}
+ .contact-band h2{font-size:21px}
+ .contact-band button{width:100%;justify-content:center}
+ .contact-page #orma-process{padding-block:48px 64px}
+ .contact-page #orma-process h2{font-size:clamp(27px,7vw,36px)}
+ .contact-page #orma-process ol{grid-template-columns:100%;gap:36px;margin-top:40px}
+ .contact-page #orma-process li{width:auto}
+ .contact-page #orma-process li:before{width:72px;height:72px;border-radius:18px;font-size:28px;margin-bottom:20px}
+ .contact-page #orma-process p{margin-top:6px}
+}
+@media(prefers-reduced-motion:reduce){
+ .contact-intro a:hover span,.contact-band button:hover span,.contact-page .ed-pill:hover{transform:none}
+ .contact-page #orma-process li:hover:before{transform:rotate(var(--turn))}
+}

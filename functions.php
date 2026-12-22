@@ -16,9 +16,10 @@ function orma_assets() {
 	wp_enqueue_style( 'orma', get_theme_file_uri( '/assets/theme.css' ), array( 'orma-layout' ), (string) filemtime( get_theme_file_path( '/assets/theme.css' ) ) );
 	wp_enqueue_script( 'orma', get_theme_file_uri( '/assets/theme.js' ), array(), (string) filemtime( get_theme_file_path( '/assets/theme.js' ) ), true );
 	$is_blog = is_page( 'blog' ) || is_page_template( 'page-templates/blog.php' );
+	$is_contacts = is_page( 'contacts' ) || is_page_template( 'page-templates/contacts.php' );
 	$is_services = is_page( 'services' ) || is_page_template( 'page-templates/services.php' );
 	$detail = orma_service_detail();
-	if ( is_front_page() || $is_services || $detail ) {
+	if ( is_front_page() || $is_contacts || $is_services || $detail ) {
 		wp_enqueue_style( 'orma-editorial', get_theme_file_uri( '/assets/editorial.css' ), array( 'orma' ), (string) filemtime( get_theme_file_path( '/assets/editorial.css' ) ) );
 	}
 	if ( ( is_home() && ! is_front_page() ) || $is_blog || is_singular( 'post' ) ) {
@@ -26,6 +27,9 @@ function orma_assets() {
 	}
 	if ( $detail ) {
 		wp_enqueue_style( 'orma-redesign', get_theme_file_uri( '/assets/redesign.css' ), array( 'orma-editorial' ), (string) filemtime( get_theme_file_path( '/assets/redesign.css' ) ) );
+	}
+	if ( $is_contacts ) {
+		wp_enqueue_style( 'orma-contacts', get_theme_file_uri( '/assets/contacts.css' ), array( 'orma-editorial' ), (string) filemtime( get_theme_file_path( '/assets/contacts.css' ) ) );
 	}
 	if ( $is_services ) {
 		wp_enqueue_style( 'orma-services', get_theme_file_uri( '/assets/services.css' ), array( 'orma-editorial' ), (string) filemtime( get_theme_file_path( '/assets/services.css' ) ) );
@@ -153,7 +157,7 @@ function orma_send_contact() {
 		$status = 'expired';
 	} elseif ( '' !== $values['website'] ) {
 		$status = 'sent';
-	} elseif ( $service && '1' !== ( $_POST['consent'] ?? '' ) ) {
+	} elseif ( '1' !== ( $_POST['consent'] ?? '' ) ) {
 		$status = 'consent';
 	} elseif ( $name && $contact && $message && strlen( $message ) <= 20000 && max( strlen( $name ), strlen( $contact ), strlen( $topic ) ) <= 720 ) {
 		$recipient = sanitize_email( get_theme_mod( 'orma_email', get_option( 'admin_email' ) ) );
