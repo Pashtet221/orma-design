@@ -31,8 +31,8 @@
 #featured{padding-top:clamp(48px,4.7vw,68px)}
 .ed-row{margin-bottom:30px}
 .ed-row a{font-size:18px}
-.editorial b,.ed-faq summary:after,.ed-row button{border:0;background:white;display:grid;place-items:center;width:48px;height:48px;flex:none;border-radius:50%;font:400 22px Inter;color:var(--ink);transition:background .25s,color .25s}
-.editorial a:hover b,.ed-row button:last-child,.ed-faq details[open] summary:after{background:var(--ink);color:white}
+.editorial b,.ed-faq .faq-indicator,.ed-row button{border:0;background:white;display:grid;place-items:center;width:48px;height:48px;flex:none;border-radius:50%;font:400 22px Inter;color:var(--ink);transition:background .25s,color .25s}
+.editorial a:hover b,.ed-row button:last-child,.ed-faq details[open]:where(:not(.is-collapsing)) .faq-indicator{background:var(--ink);color:white}
 .ed-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
 .ed-card{position:relative;isolation:isolate;border-radius:clamp(20px,2.22vw,32px);overflow:hidden;aspect-ratio:644/470;display:flex;align-items:end;background:#ddd}
 .ed-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;transition:transform .85s cubic-bezier(.2,.7,.25,1)}
@@ -75,8 +75,16 @@
 .ed-faq h2{font-size:clamp(40px,4.3vw,62px);max-width:6.5em;line-height:1.04;margin-bottom:26px;letter-spacing:-.025em}
 .ed-faq summary{cursor:pointer;list-style:none;font-size:clamp(18px,1.68vw,24px);font-weight:500;padding:20px 0}
 .ed-faq summary::-webkit-details-marker{display:none}
-.ed-faq summary:after{content:"+";background:#ebede7;font-size:30px}
-.ed-faq details[open] summary:after{content:"−"}
+ .ed-faq .faq-indicator{background:#ebede7;font-size:30px}
+.ed-faq .faq-indicator::before,.ed-faq .faq-indicator::after{
+ content:"";grid-area:1/1;width:.56em;height:2px;border-radius:2px;background:currentColor
+}
+.ed-faq .faq-indicator::after{transform:rotate(90deg)}
+.ed-faq details[open]:where(:not(.is-collapsing)) .faq-indicator::after{transform:rotate(0)}
+@media(prefers-reduced-motion:no-preference){
+ .ed-faq .faq-indicator{transition:background-color .36s ease,color .36s ease}
+ .ed-faq .faq-indicator::after{transition:transform var(--disclosure-duration) var(--disclosure-ease)}
+}
 .ed-faq details p{margin:0 15% 30px 0}
 .ed-reading{padding:clamp(100px,13vw,188px) 0 112px}
 .ed-row button{cursor:pointer;display:inline-grid;margin-left:8px;padding:0}
@@ -114,7 +122,7 @@
  .ed-hero header .ed-pill{display:none}
  .ed-hero .orma-menu-toggle{display:flex;align-items:center;justify-content:end;gap:12px;width:auto;padding:0;border:0;background:none;color:white;font:500 15px Inter;cursor:pointer}
  .ed-hero .orma-menu-toggle:after{content:"";width:16px;height:12px;border-block:1.5px solid;background:linear-gradient(currentColor,currentColor) center/100% 1.5px no-repeat}
- .ed-hero .orma-menu-toggle[aria-expanded=false]+.orma-menu-items{visibility:hidden;pointer-events:none;opacity:0;clip-path:inset(0 0 100%);transition-delay:0s,0s,var(--menu-delay,0s)}
+ .ed-hero .orma-menu-toggle[aria-expanded=false]+.orma-menu-items{visibility:hidden;pointer-events:none;opacity:0;transform:translateY(-8px) scaleY(.97);transition-delay:0s,0s,var(--menu-delay,0s)}
  .ed-hero .orma-menu-items{display:grid;position:absolute;inset:calc(100% + 6px) 0 auto;z-index:2;grid-template-columns:1fr;gap:0;padding:12px 22px;background:#191919;border-radius:20px}
  .ed-hero .orma-menu-items a{padding:14px 0}
  .ed-hero h1{font-size:clamp(38px,12.3vw,64px);line-height:1.15;margin:68px 0 12px}
@@ -150,7 +158,7 @@
  .ed-faq>div:first-child{margin-bottom:20px}
  .ed-faq details:first-child{border-top:1px solid #dcddd8}
  .ed-faq summary{font-size:18px;line-height:1.35;gap:16px;padding:18px 6px 18px 0}
- .ed-faq summary:after{width:32px;height:32px;font-size:20px}
+ .ed-faq .faq-indicator{width:32px;height:32px;font-size:20px}
  .ed-faq details p{font-size:15px;margin:0 24px 20px 0}
  .ed-reading{display:grid;grid-template-columns:100%;padding:56px 0 40px}
  .ed-reading .ed-row>div{order:1;display:flex;justify-content:space-between;margin-top:42px}

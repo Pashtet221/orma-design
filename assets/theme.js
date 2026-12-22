@@ -54,8 +54,17 @@ if (!CSS.supports('selector(details::details-content)') || !CSS.supports('interp
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
     function slideDetails(item, expand) {
+        const style = getComputedStyle(item);
+        const duration = parseFloat(style.getPropertyValue('--disclosure-duration')) || 440;
+        const easing = style.getPropertyValue('--disclosure-ease').trim() || 'ease-in-out';
         const start = item.getBoundingClientRect().height;
         const previous = running.get(item);
+        if (previous && previous.animation.playState !== 'finished') {
+            previous.expand = expand;
+            item.classList.toggle('is-collapsing', !expand);
+            previous.animation.reverse();
+            return;
+        }
         previous?.animation.cancel();
         const group = previous?.group ?? item.getAttribute('name');
         // Keep the outgoing answer visible until it has finished collapsing.
@@ -63,14 +72,17 @@ if (!CSS.supports('selector(details::details-content)') || !CSS.supports('interp
         item.open = expand;
         const end = item.getBoundingClientRect().height;
         item.open = true;
+        item.classList.toggle('is-collapsing', !expand);
         const animation = item.animate([
             { height: start + 'px', overflow: 'hidden' },
             { height: end + 'px', overflow: 'hidden' }
-        ], { duration: 340, easing: 'cubic-bezier(.22, 1, .36, 1)' });
+        ], { duration, easing, fill: 'both' });
         running.set(item, { animation, expand, group });
         animation.onfinish = () => {
             if (running.get(item)?.animation !== animation) return;
-            item.open = expand;
+            item.open = running.get(item).expand;
+            item.classList.remove('is-collapsing');
+            animation.cancel();
             if (group) item.setAttribute('name', group);
             running.delete(item);
         };

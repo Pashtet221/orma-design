@@ -14,7 +14,7 @@ $questions = $args['questions'] ?? array(
 	<div>
 		<?php foreach ( $questions as $question => $answer ) : ?>
 			<details name="orma-questions" <?php echo array_key_first( $questions ) === $question ? 'open' : ''; ?>>
-				<summary><?php echo esc_html( $question ); ?></summary>
+				<summary><?php echo esc_html( $question ); ?><span class="faq-indicator" aria-hidden="true"></span></summary>
 				<p><?php echo esc_html( $answer ); ?></p>
 			</details>
 		<?php endforeach; ?>

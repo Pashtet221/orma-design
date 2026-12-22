@@ -52,8 +52,8 @@
 .directions-dark .ed-faq{margin:0}
 .directions-dark .ed-faq p{color:#aaa}
 .directions-dark .ed-faq details{border-color:#292929}
-.directions-dark .ed-faq summary:after{background:#161616;color:white}
-.directions-dark .ed-faq details[open] summary:after{background:#eee;color:#171717}
+.directions-dark .ed-faq .faq-indicator{background:#161616;color:white}
+.directions-dark .ed-faq details[open]:where(:not(.is-collapsing)) .faq-indicator{background:#eee;color:#171717}
 .directions-cta{
  position:relative;isolation:isolate;color:white;padding:76px 0;
  background:radial-gradient(ellipse 70% 200% at 32% -48%,#ff3510 25%,transparent 79%),

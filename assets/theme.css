@@ -97,7 +97,7 @@ body.orma-site{margin:0;background:#fff;color:#171717;font-family:Inter,Arial,sa
  .orma-menu-toggle{display:grid;place-content:center;gap:5px;width:44px;height:44px;padding:8px;background:transparent;color:#fff}
  .orma-menu-toggle span{display:block;width:24px;height:2px;background:currentColor}
  .orma-menu-items{position:absolute;top:100%;left:0;right:0;background:#171717;flex-direction:column;align-items:stretch;gap:0;padding:10px 20px 18px}
- .orma-layout .orma-menu-toggle[aria-expanded=false]+.orma-menu-items{visibility:hidden;pointer-events:none;opacity:0;clip-path:inset(0 0 100%);transition-delay:0s,0s,var(--menu-delay,0s)}
+ .orma-layout .orma-menu-toggle[aria-expanded=false]+.orma-menu-items{visibility:hidden;pointer-events:none;opacity:0;transform:translateY(-8px) scaleY(.97);transition-delay:0s,0s,var(--menu-delay,0s)}
  .orma-menu-items a{padding:11px 4px;white-space:normal}
  .orma-layout .orma-footer-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
  .orma-layout .orma-footer-grid>div:first-child{grid-column:1/-1}
@@ -296,15 +296,22 @@ body.orma-site{margin:0;background:#fff;color:#171717;font-family:Inter,Arial,sa
 
 /* Shared disclosures, including WordPress Details blocks. */
 @media (prefers-reduced-motion:no-preference){
+ :root{--disclosure-duration:440ms;--disclosure-ease:cubic-bezier(.35,0,.25,1)}
  @supports selector(details::details-content) and (interpolate-size:allow-keywords){
   details::details-content{
    interpolate-size:allow-keywords;
    height:0;
    overflow:clip;
    opacity:0;
-   transition:height .34s cubic-bezier(.22,1,.36,1),opacity .24s ease,content-visibility .34s allow-discrete
+   transition:height var(--disclosure-duration) var(--disclosure-ease),
+              opacity var(--disclosure-duration) var(--disclosure-ease),
+              content-visibility var(--disclosure-duration) allow-discrete
   }
   details[open]::details-content{height:auto;opacity:1}
  }
- .orma-menu-items{--menu-delay:.28s;clip-path:inset(-6px);transition:clip-path .28s cubic-bezier(.22,1,.36,1),opacity .22s ease,visibility 0s}
+ .orma-menu-items{
+  --menu-delay:.36s;
+  transform-origin:top;
+  transition:transform var(--menu-delay) var(--disclosure-ease),opacity var(--menu-delay) ease-in-out,visibility 0s
+ }
 }
