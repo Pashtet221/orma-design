@@ -17,14 +17,14 @@ function orma_assets() {
 	wp_enqueue_script( 'orma', get_theme_file_uri( '/assets/theme.js' ), array(), (string) filemtime( get_theme_file_path( '/assets/theme.js' ) ), true );
 	$is_blog = is_page( 'blog' ) || is_page_template( 'page-templates/blog.php' );
 	$is_services = is_page( 'services' ) || is_page_template( 'page-templates/services.php' );
-	$is_redesign = orma_is_redesign();
-	if ( is_front_page() || $is_services || $is_redesign ) {
+	$detail = orma_service_detail();
+	if ( is_front_page() || $is_services || $detail ) {
 		wp_enqueue_style( 'orma-editorial', get_theme_file_uri( '/assets/editorial.css' ), array( 'orma' ), (string) filemtime( get_theme_file_path( '/assets/editorial.css' ) ) );
 	}
 	if ( ( is_home() && ! is_front_page() ) || $is_blog || is_singular( 'post' ) ) {
 		wp_enqueue_style( 'orma-home', get_theme_file_uri( '/assets/home.css' ), array( 'orma' ), (string) filemtime( get_theme_file_path( '/assets/home.css' ) ) );
 	}
-	if ( $is_redesign ) {
+	if ( $detail ) {
 		wp_enqueue_style( 'orma-redesign', get_theme_file_uri( '/assets/redesign.css' ), array( 'orma-editorial' ), (string) filemtime( get_theme_file_path( '/assets/redesign.css' ) ) );
 	}
 	if ( $is_services ) {
@@ -74,14 +74,19 @@ function orma_url( $slug = '' ) {
 	return $page && 'publish' === $page->post_status ? get_permalink( $page ) : home_url( '/' . $slug . '/' );
 }
 
-function orma_is_redesign() {
+function orma_service_detail() {
 	$ids = get_option( 'orma_page_ids', array() );
-	return is_page( 'redesign' ) || ( ! empty( $ids['redesign'] ) && is_page( (int) $ids['redesign'] ) );
+	foreach ( array( 'redesign', 'app-design' ) as $slug ) {
+		if ( is_page( $slug ) || ( ! empty( $ids[ $slug ] ) && is_page( (int) $ids[ $slug ] ) ) ) {
+			return $slug;
+		}
+	}
+	return '';
 }
 
 function orma_render( $template ) {
-	if ( 'service' === $template && orma_is_redesign() ) {
-		$template = 'redesign';
+	if ( 'service' === $template ) {
+		$template = orma_service_detail() ?: 'service';
 	}
 	get_header();
 	get_template_part( 'templates/' . $template );
@@ -129,14 +134,16 @@ function orma_send_contact() {
 	$status = 'invalid';
 	$name = sanitize_text_field( $values['name'] );
 	$contact = sanitize_text_field( $values['contact'] );
-	$is_redesign = 'orma_redesign' === ( $_POST['action'] ?? '' );
-	$topic = $is_redesign ? 'Редизайн сайтов' : sanitize_text_field( $values['topic'] );
+	$action = sanitize_key( $_POST['action'] ?? '' );
+	$services = array( 'orma_redesign' => 'redesign', 'orma_app_design' => 'app-design' );
+	$service = $services[ $action ] ?? '';
+	$topic = $service ? orma_pages()[ $service ][0] : sanitize_text_field( $values['topic'] );
 	$message = sanitize_textarea_field( $values['message'] );
-	if ( ! wp_verify_nonce( $values['orma_nonce'], $is_redesign ? 'orma_redesign' : 'orma_contact' ) ) {
+	if ( ! wp_verify_nonce( $values['orma_nonce'], $action ) ) {
 		$status = 'expired';
 	} elseif ( '' !== $values['website'] ) {
 		$status = 'sent';
-	} elseif ( $is_redesign && '1' !== ( $_POST['consent'] ?? '' ) ) {
+	} elseif ( $service && '1' !== ( $_POST['consent'] ?? '' ) ) {
 		$status = 'consent';
 	} elseif ( $name && $contact && $message && strlen( $message ) <= 20000 && max( strlen( $name ), strlen( $contact ), strlen( $topic ) ) <= 720 ) {
 		$recipient = sanitize_email( get_theme_mod( 'orma_email', get_option( 'admin_email' ) ) );
@@ -144,10 +151,12 @@ function orma_send_contact() {
 		$body = "Имя: $name\nКонтакт: $contact\nТема: $topic\n\n$message";
 		$status = $recipient && wp_mail( $recipient, 'ORMA — новое сообщение', $body, $headers ) ? 'sent' : 'failed';
 	}
-	$return = $is_redesign ? orma_url( 'redesign' ) : wp_validate_redirect( $values['return_url'], orma_url( 'contacts' ) );
+	$return = $service ? orma_url( $service ) : wp_validate_redirect( $values['return_url'], orma_url( 'contacts' ) );
 	wp_safe_redirect( add_query_arg( 'orma_form', $status, $return ) . '#orma-form', 303 );
 	exit;
 }
+add_action( 'admin_post_nopriv_orma_app_design', 'orma_send_contact' );
+add_action( 'admin_post_orma_app_design', 'orma_send_contact' );
 add_action( 'admin_post_nopriv_orma_redesign', 'orma_send_contact' );
 add_action( 'admin_post_orma_redesign', 'orma_send_contact' );
 add_action( 'admin_post_nopriv_orma_contact', 'orma_send_contact' );

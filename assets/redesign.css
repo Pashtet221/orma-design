@@ -1,7 +1,7 @@
-.redesign .ed-hero{background:#111;min-height:0;padding:0}
-.redesign .ed-hero:before{display:none}
-.redesign .ed-hero .ed-wrap{min-height:0}
-.redesign .ed-hero header{padding-block:30px}
+.service-detail .ed-hero{background:#111;min-height:0;padding:0}
+.service-detail .ed-hero:before{display:none}
+.service-detail .ed-hero .ed-wrap{min-height:0}
+.service-detail .ed-hero header{padding-block:30px}
 .rd-gradient{
  position:relative;isolation:isolate;color:white;
  background:radial-gradient(ellipse 65% 135% at 36% -4%,#f32d1e 0%,#fa5952a8 44%,transparent 90%),
@@ -11,19 +11,19 @@
 .rd-gradient:before{content:"";position:absolute;inset:0;z-index:-1;background:url(media/grain.svg);opacity:.82;mix-blend-mode:overlay;filter:contrast(1.65)}
 .rd-intro{display:grid;align-items:center;min-height:460px;padding:72px 0}
 .rd-intro .ed-wrap,.rd-stages{padding-inline:16px}
-.redesign h1{font-size:clamp(42px,4vw,58px);letter-spacing:-.035em}
+.service-detail h1{font-size:clamp(42px,4vw,58px);letter-spacing:-.035em}
 .rd-intro p{color:white;font-size:clamp(19px,1.7vw,24px);line-height:1.45;margin:18px 0 24px}
 .rd-intro .ed-pill{min-height:52px;padding:0 24px;font-size:18px}
-.redesign h2{font-size:clamp(32px,3.1vw,45px);letter-spacing:-.025em}
+.service-detail h2{font-size:clamp(32px,3.1vw,45px);letter-spacing:-.025em}
 .rd-scope{padding-top:36px}
-.redesign .ed-grid{margin-top:24px}
+.service-detail .ed-grid{margin-top:24px}
 .rd-panel{padding:32px;background:#ebebe7;border-radius:20px}
 .rd-panel:first-child{background:#191a1b;color:#fff}
 .rd-panel h3{padding-bottom:18px;font-size:30px;letter-spacing:-.02em;border-bottom:1px solid #0002}
 .rd-panel:first-child h3{border-color:#fff3}
-.redesign ol{list-style:none;counter-reset:stage}
-.redesign li{display:grid;grid-template-columns:46px 1fr;align-items:center;counter-increment:stage}
-.redesign li:before{content:counter(stage,decimal-leading-zero);font-size:15px;color:#505653}
+.service-detail ol{list-style:none;counter-reset:stage}
+.service-detail li{display:grid;grid-template-columns:46px 1fr;align-items:center;counter-increment:stage}
+.service-detail li:before{content:counter(stage,decimal-leading-zero);font-size:15px;color:#505653}
 .rd-panel li{margin-top:24px}
 .rd-panel h4,.rd-stages h3{font-size:22px;letter-spacing:-.02em;font-weight:500;margin:0;line-height:1.25}
 .rd-panel p{font-size:16px;color:#565b59;margin-top:5px}
@@ -34,9 +34,9 @@
 .rd-stages ol{max-width:1050px}
 .rd-stages li{grid-template-columns:7% 34% 1fr;align-items:baseline;border-top:1px solid #d7d9d6;padding:20px 0 28px}
 .rd-stages h3{padding-right:16px}
-.redesign .ed-faq{margin-block:148px 140px}
-.redesign .ed-faq h2{font-size:clamp(40px,4.3vw,62px)}
-.redesign .ed-faq>div:first-child p{max-width:16em}
+.service-detail .ed-faq{margin-block:148px 140px}
+.service-detail .ed-faq h2{font-size:clamp(40px,4.3vw,62px)}
+.service-detail .ed-faq>div:first-child p{max-width:16em}
 .rd-contact{padding:48px 0}
 .rd-contact .ed-wrap{display:grid;grid-template-columns:1fr 43.3%;gap:7%}
 .rd-contact h2{margin:16px 0;font-size:clamp(36px,3.4vw,49px)}
@@ -47,12 +47,12 @@
 .rd-contact textarea{min-height:88px;resize:vertical}
 .rd-contact form button{cursor:pointer;background:#191a1b;color:white;min-height:50px;border:0;transition:background-color .32s}
 .rd-contact button span{display:inline-block;margin-left:6px;transition:transform .32s}
-.rd-contact form button:is(:hover,:focus-visible){background:#ae254c}
+.rd-contact form button:is(:hover,:focus-visible){background:var(--rd-accent,#ae254c)}
 .rd-contact button:is(:hover,:focus-visible) span{transform:translate(3px,-3px)}
-.rd-contact form button:active{background:#801537}
-.rd-contact form :focus-visible{outline:2px solid #ae254c;outline-offset:3px}
+.rd-contact form button:active{background:var(--rd-pressed,#801537)}
+.rd-contact form :focus-visible{outline:2px solid var(--rd-accent,#ae254c);outline-offset:3px}
 .rd-contact form .rd-consent{grid-template-columns:18px 1fr;gap:10px;font-size:13px;line-height:1.4;color:#555958}
-.rd-consent input{width:18px;height:18px;margin:0;accent-color:#ae254c}
+.rd-consent input{width:18px;height:18px;margin:0;accent-color:var(--rd-accent,#ae254c)}
 .rd-consent a{text-decoration:underline}
 .rd-contact .orma-form-status{font-size:15px!important;color:#862040}
 @media(max-width:980px){
@@ -60,19 +60,19 @@
  .rd-panel h3{font-size:25px}
  .rd-panel li{grid-template-columns:32px 1fr}
  .rd-panel h4,.rd-stages h3{font-size:19px}
- .redesign .ed-faq>div:first-child p{max-width:none}
+ .service-detail .ed-faq>div:first-child p{max-width:none}
  .rd-contact .ed-wrap{grid-template-columns:1fr 51%;gap:4%}
 }
 @media(max-width:760px){
- .redesign .ed-hero header{padding-block:14px}
+ .service-detail .ed-hero header{padding-block:14px}
  .rd-gradient{background-size:150% 100%}
  .rd-intro{min-height:390px;padding:54px 0}
  .rd-intro .ed-wrap,.rd-stages{padding:0}
  .rd-intro p br{display:none}
  .rd-intro p,.rd-contact .ed-wrap>div p{font-size:17px}
  .rd-intro .ed-pill{font-size:16px}
- .redesign h2,.redesign .ed-faq h2{font-size:clamp(28px,7.5vw,36px)}
- .rd-stages,.redesign .ed-faq{margin-block:68px}
+ .service-detail h2,.service-detail .ed-faq h2{font-size:clamp(28px,7.5vw,36px)}
+ .rd-stages,.service-detail .ed-faq{margin-block:68px}
  .rd-stages li{grid-template-columns:36px 1fr;gap:8px 0;padding:20px 0}
  .rd-stages li p{grid-column:2}
  .rd-stages p{font-size:16px}
@@ -83,5 +83,21 @@
  .rd-contact form{padding:18px}
 }
 @media(prefers-reduced-motion:reduce){
- .rd-contact button:is(:hover,:focus-visible) span,.redesign .ed-card:hover img,.redesign .ed-pill:hover{transform:none}
+ .rd-contact button:is(:hover,:focus-visible) span,.service-detail .ed-card:hover img,.service-detail .ed-pill:hover{transform:none}
+}
+
+.app-design{--rd-accent:#2454ca;--rd-pressed:#193e9e}
+.app-design .rd-gradient{
+ background-image:
+ radial-gradient(ellipse 60% 165% at 69% 107%,#129bff,transparent 75%),
+ radial-gradient(ellipse 49% 150% at 46% 100%,#7569c4,transparent 80%),
+ linear-gradient(105deg,#28233f 6%,#393769 40%,#165492 76%,#202445)
+}
+.app-design .rd-contact .orma-form-status{color:var(--rd-pressed)}
+@media(min-width:761px){
+ .app-design .rd-stages{margin-bottom:103px}
+ .app-design .rd-stages li{min-height:103px}
+}
+@media(max-width:760px){
+ .app-design h1{font-size:clamp(32px,9vw,42px);text-wrap:balance}
 }
