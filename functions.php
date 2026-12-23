@@ -117,21 +117,28 @@ function orma_render( $template ) {
 	get_footer();
 }
 
+const ORMA_CONTACT_EMAIL = 'info@orma-design.ru';
+
+function orma_contact_email() {
+	return sanitize_email( get_theme_mod( 'orma_contact_email', ORMA_CONTACT_EMAIL ) ) ?: ORMA_CONTACT_EMAIL;
+}
+
 function orma_contact_url( $channel ) {
 	if ( 'email' === $channel ) {
-		$email = sanitize_email( get_theme_mod( 'orma_email', get_option( 'admin_email' ) ) );
-		return $email ? 'mailto:' . $email : '';
+		return 'mailto:' . orma_contact_email();
 	}
 	return get_theme_mod( 'orma_' . $channel, '' );
 }
 
 function orma_customize( $customizer ) {
 	$customizer->add_section( 'orma_contacts', array( 'title' => 'ORMA — Контакты' ) );
-	$channels = array( 'email' => 'Почта для заявок', 'telegram' => 'Telegram', 'max' => 'MAX', 'whatsapp' => 'WhatsApp', 'linkedin' => 'LinkedIn', 'dribbble' => 'Dribbble' );
+	$customizer->add_setting( 'orma_contact_email', array( 'default' => ORMA_CONTACT_EMAIL, 'sanitize_callback' => 'sanitize_email' ) );
+	$customizer->add_control( 'orma_contact_email', array( 'section' => 'orma_contacts', 'label' => 'Почта для заявок', 'type' => 'email' ) );
+	$channels = array( 'telegram' => 'Telegram', 'max' => 'MAX', 'whatsapp' => 'WhatsApp', 'linkedin' => 'LinkedIn', 'dribbble' => 'Dribbble' );
 	foreach ( $channels as $channel => $label ) {
 		$key = 'orma_' . $channel;
-		$customizer->add_setting( $key, array( 'sanitize_callback' => 'email' === $channel ? 'sanitize_email' : 'esc_url_raw' ) );
-		$customizer->add_control( $key, array( 'section' => 'orma_contacts', 'label' => $label, 'type' => 'email' === $channel ? 'email' : 'url' ) );
+		$customizer->add_setting( $key, array( 'sanitize_callback' => 'esc_url_raw' ) );
+		$customizer->add_control( $key, array( 'section' => 'orma_contacts', 'label' => $label, 'type' => 'url' ) );
 	}
 }
 add_action( 'customize_register', 'orma_customize' );
@@ -170,7 +177,7 @@ function orma_send_contact() {
 	} elseif ( '1' !== ( $_POST['consent'] ?? '' ) ) {
 		$status = 'consent';
 	} elseif ( $name && $contact && $message && strlen( $message ) <= 20000 && max( strlen( $name ), strlen( $contact ), strlen( $topic ) ) <= 720 ) {
-		$recipient = sanitize_email( get_theme_mod( 'orma_email', get_option( 'admin_email' ) ) );
+		$recipient = orma_contact_email();
 		$headers = is_email( $contact ) ? array( 'Reply-To: ' . $contact ) : array();
 		$body = "Имя: $name\nКонтакт: $contact\nТема: $topic\n\n$message";
 		$status = $recipient && wp_mail( $recipient, 'ORMA — новое сообщение', $body, $headers ) ? 'sent' : 'failed';
