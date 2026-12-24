@@ -12,8 +12,8 @@ $terms = get_page_by_path( 'user-agreement' ) ?: get_page_by_path( 'polzovatelsk
 			<a class="ed-pill" href="#orma-form"><?php echo esc_html( $args['cta'] ); ?> ↗</a>
 		</div>
 	</section>
-	<div class="ed-wrap">
-		<section class="rd-scope">
+	<section class="rd-scope">
+		<div class="ed-wrap">
 			<h2><?php echo esc_html( $args['scope_title'] ); ?></h2>
 			<div class="ed-grid">
 				<?php foreach ( $args['scope'] as $heading => $items ) : ?>
@@ -27,7 +27,12 @@ $terms = get_page_by_path( 'user-agreement' ) ?: get_page_by_path( 'polzovatelsk
 					</div>
 				<?php endforeach; ?>
 			</div>
-		</section>
+		</div>
+	</section>
+	<?php if ( 'redesign' === $args['slug'] ) : ?>
+		<?php get_template_part( 'template-parts/redesign-plans' ); ?>
+	<?php endif; ?>
+	<div class="ed-wrap">
 		<section class="rd-stages">
 			<h2><?php echo esc_html( $args['stages_title'] ); ?></h2>
 			<p><?php echo esc_html( $args['stages_intro'] ); ?></p>
