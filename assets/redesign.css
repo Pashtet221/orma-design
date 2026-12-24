@@ -130,12 +130,12 @@
  :is(.redesign,.app-design) .rd-panel h4{font-size:24px}
 }
 .rd-plans{background:#f9f9f9;text-align:center;color:#35222b;padding:58px 0 42px}
-:is(.redesign,.app-design) .rd-plans h2{font-size:clamp(28px,2.55vw,36px)}
+:is(.redesign,.app-design) .rd-plans h2{font-size:clamp(28px,2.8vw,40px)}
 .rd-plans p,.rd-plans small{color:#744653;line-height:1.4}
-.rd-plans .ed-wrap>p{max-width:560px;margin:14px auto 0;font-size:16px}
-.rd-plans small{font-size:15px}
-.rd-options{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin:52px 18px 44px;text-align:left}
-.rd-options article{background:white;border:2px solid #f6b9ca;border-radius:28px;padding:clamp(18px,2.2vw,32px);min-height:568px}
+.rd-plans .ed-wrap>p{max-width:710px;margin:10px auto 0;font-size:clamp(16px,1.4vw,20px);line-height:1.2}
+.rd-plans small{display:block;font-size:clamp(15px,1.25vw,18px)}
+.rd-options{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin:62px 18px 44px;text-align:left}
+.rd-options article{background:white;border:2px solid #e6e6e6;border-radius:28px;padding:clamp(18px,2.2vw,32px);min-height:568px}
 .rd-options h3{font-size:20px}
 .rd-options strong{display:block;font-size:clamp(28px,2.5vw,36px);margin:26px 0;font-weight:500}
 .rd-options p{font-size:16px}
@@ -163,23 +163,15 @@
 .app-design .rd-panel p,.app-design .rd-panel li:before{color:#304f74}
 .app-design .rd-panel:first-child p{color:#cedbee}
 .app-design .rd-panel:first-child li:before{color:#99c7ff}
-.app-design .rd-plans{color:#132645;padding-bottom:26px}
+.app-design .rd-plans{color:#132645;padding-block:48px 24px}
 .app-design .rd-plans :is(p,small){color:#405b7e}
-.app-design .rd-plans .ed-wrap>p{max-width:468px}
-.app-design .rd-options article{border-color:#bad4f9}
+.app-design .rd-plans .ed-wrap>p{max-width:600px}
 .redesign .rd-scope{padding-block:40px 62px}
-.redesign .rd-scope h2{font-size:clamp(32px,3.4vw,49px)}
-.redesign .rd-panel li{align-items:baseline}
-.redesign .rd-panel p{line-height:1.45}
-.redesign .rd-panel:last-child li{margin-top:18px}
+:is(.redesign,.app-design) .rd-scope h2{font-size:clamp(32px,3.4vw,49px)}
+:is(.redesign,.app-design) .rd-panel li{align-items:baseline}
+:is(.redesign,.app-design) .rd-panel p{line-height:1.45}
+:is(.redesign,.app-design) .rd-panel:last-child li{margin-top:18px}
 .redesign .rd-plans{padding-block:48px 34px}
-.redesign .rd-plans h2{font-size:clamp(28px,2.8vw,40px)}
-.redesign .rd-plans .ed-wrap>p{max-width:710px;margin-top:10px;font-size:clamp(16px,1.4vw,20px);line-height:1.2}
-.redesign .rd-plans small{display:block;font-size:clamp(15px,1.25vw,18px)}
-.redesign .rd-options article{border-color:#e6e6e6}
-@media(min-width:1051px){
- .redesign .rd-options{margin-block:62px 44px}
-}
 .redesign .rd-options{--plan-frame:linear-gradient(30deg,#fbbccc,#ffe6ed)}
 .app-design .rd-options{--plan-frame:linear-gradient(35deg,#83b8ff,#deecff)}
 .rd-options article.rd-featured{
