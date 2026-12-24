@@ -113,24 +113,24 @@
 }
 .service-detail.service .rd-intro .ed-pill{min-width:246px}
 
-:is(.redesign,.app-design) .rd-scope{background:#f9f3f3;border-radius:20px;padding:30px 0 72px}
-:is(.redesign,.app-design) .rd-scope .ed-grid{margin-top:34px}
-:is(.redesign,.app-design) .rd-panel{border-radius:30px;background:linear-gradient(130deg,#f3a4b9,#ffe5da);color:#3c222c}
-:is(.redesign,.app-design) .rd-panel:first-child{background:linear-gradient(110deg,#291920,#482734);color:#fff6f7}
-:is(.redesign,.app-design) .rd-panel h3{border:0;padding:0 0 8px}
-:is(.redesign,.app-design) .rd-panel li{grid-template-columns:56px 1fr}
-:is(.redesign,.app-design) .rd-panel p{color:#633b49;font-size:18px}
-:is(.redesign,.app-design) .rd-panel:first-child p{color:#e9d8df}
-:is(.redesign,.app-design) .rd-panel li:before{color:#723445;font-size:18px}
-:is(.redesign,.app-design) .rd-panel:first-child li:before{color:#ffadc1}
-:is(.redesign,.app-design) .rd-stages{margin-top:82px}
+:is(.redesign,.app-design,.shop-design) .rd-scope{background:#f9f3f3;border-radius:20px;padding:30px 0 72px}
+:is(.redesign,.app-design,.shop-design) .rd-scope .ed-grid{margin-top:34px}
+:is(.redesign,.app-design,.shop-design) .rd-panel{border-radius:30px;background:linear-gradient(130deg,#f3a4b9,#ffe5da);color:#3c222c}
+:is(.redesign,.app-design,.shop-design) .rd-panel:first-child{background:linear-gradient(110deg,#291920,#482734);color:#fff6f7}
+:is(.redesign,.app-design,.shop-design) .rd-panel h3{border:0;padding:0 0 8px}
+:is(.redesign,.app-design,.shop-design) .rd-panel li{grid-template-columns:56px 1fr}
+:is(.redesign,.app-design,.shop-design) .rd-panel p{color:#633b49;font-size:18px}
+:is(.redesign,.app-design,.shop-design) .rd-panel:first-child p{color:#e9d8df}
+:is(.redesign,.app-design,.shop-design) .rd-panel li:before{color:#723445;font-size:18px}
+:is(.redesign,.app-design,.shop-design) .rd-panel:first-child li:before{color:#ffadc1}
+:is(.redesign,.app-design,.shop-design) .rd-stages{margin-top:82px}
 @media(min-width:981px){
- :is(.redesign,.app-design) .rd-scope .ed-grid{grid-template-columns:1.35fr 1fr}
- :is(.redesign,.app-design) .rd-panel{padding:48px;min-height:540px}
- :is(.redesign,.app-design) .rd-panel h4{font-size:24px}
+ :is(.redesign,.app-design,.shop-design) .rd-scope .ed-grid{grid-template-columns:1.35fr 1fr}
+ :is(.redesign,.app-design,.shop-design) .rd-panel{padding:48px;min-height:540px}
+ :is(.redesign,.app-design,.shop-design) .rd-panel h4{font-size:24px}
 }
 .rd-plans{background:#f9f9f9;text-align:center;color:#35222b;padding:58px 0 42px}
-:is(.redesign,.app-design) .rd-plans h2{font-size:clamp(28px,2.8vw,40px)}
+:is(.redesign,.app-design,.shop-design) .rd-plans h2{font-size:clamp(28px,2.8vw,40px)}
 .rd-plans p,.rd-plans small{color:#744653;line-height:1.4}
 .rd-plans .ed-wrap>p{max-width:710px;margin:10px auto 0;font-size:clamp(16px,1.4vw,20px);line-height:1.2}
 .rd-plans small{display:block;font-size:clamp(15px,1.25vw,18px)}
@@ -148,8 +148,8 @@
 @media(max-width:1050px){
  .rd-options{grid-template-columns:1fr;max-width:520px;margin:42px auto}
  .rd-options article{min-height:0;padding:24px}
- :is(.redesign,.app-design) .rd-panel li{grid-template-columns:34px 1fr}
- :is(.redesign,.app-design) .rd-panel p{font-size:16px}
+ :is(.redesign,.app-design,.shop-design) .rd-panel li{grid-template-columns:34px 1fr}
+ :is(.redesign,.app-design,.shop-design) .rd-panel p{font-size:16px}
 }
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
  .rd-options article{transition:transform .42s cubic-bezier(.22,.7,.25,1)}
@@ -167,10 +167,10 @@
 .app-design .rd-plans :is(p,small){color:#405b7e}
 .app-design .rd-plans .ed-wrap>p{max-width:600px}
 .redesign .rd-scope{padding-block:40px 62px}
-:is(.redesign,.app-design) .rd-scope h2{font-size:clamp(32px,3.4vw,49px)}
-:is(.redesign,.app-design) .rd-panel li{align-items:baseline}
-:is(.redesign,.app-design) .rd-panel p{line-height:1.45}
-:is(.redesign,.app-design) .rd-panel:last-child li{margin-top:18px}
+:is(.redesign,.app-design,.shop-design) .rd-scope h2{font-size:clamp(32px,3.4vw,49px)}
+:is(.redesign,.app-design,.shop-design) .rd-panel li{align-items:baseline}
+:is(.redesign,.app-design,.shop-design) .rd-panel p{line-height:1.45}
+:is(.redesign,.app-design,.shop-design) .rd-panel:last-child li{margin-top:18px}
 .redesign .rd-plans{padding-block:48px 34px}
 .redesign .rd-options{--plan-frame:linear-gradient(30deg,#fbbccc,#ffe6ed)}
 .app-design .rd-options{--plan-frame:linear-gradient(35deg,#83b8ff,#deecff)}
@@ -187,3 +187,19 @@
 @media(max-width:1050px){
  .rd-options .rd-featured:before{inset:-10px;border-width:8px;border-radius:34px}
 }
+
+.shop-design .rd-scope{background:#f9f9f9;padding-block:48px}
+.shop-design .rd-panel{background:linear-gradient(125deg,#b49cef,#f0e5fb);color:#182c46}
+.shop-design .rd-panel:first-child{background:#2c1c3c;color:#f8f5ff}
+.shop-design .rd-panel p{color:#384666}
+.shop-design .rd-panel li:before{color:#56308b}
+.shop-design .rd-panel:first-child p{color:#ded6ef}
+.shop-design .rd-panel:first-child li:before{color:#c899ff}
+.shop-design .rd-plans{color:#15382e;padding-block:48px 24px}
+.shop-design .rd-plans :is(p,small){color:#525c57}
+.shop-design .rd-plans .ed-wrap>p{max-width:460px}
+.shop-design .rd-options{--plan-frame:linear-gradient(35deg,#b49cf4,#f0e6fc)}
+.shop-design .rd-featured{color:#30203f}
+.shop-design .rd-options a{background:#e9def8}
+.shop-design .rd-options li:before{color:#68419e;background:#efe7fa}
+.shop-design .rd-featured li:before,.shop-design .rd-options a:is(:hover,:focus-visible){background:#7046ac;color:white}
