@@ -136,7 +136,6 @@
 .rd-plans small{font-size:15px}
 .rd-options{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin:52px 18px 44px;text-align:left}
 .rd-options article{background:white;border:2px solid #f6b9ca;border-radius:28px;padding:clamp(18px,2.2vw,32px);min-height:568px}
-.rd-options .rd-featured{border-color:transparent;box-shadow:0 0 0 13px #fbc5d3}
 .rd-options h3{font-size:20px}
 .rd-options strong{display:block;font-size:clamp(28px,2.5vw,36px);margin:26px 0;font-weight:500}
 .rd-options p{font-size:16px}
@@ -149,15 +148,12 @@
 @media(max-width:1050px){
  .rd-options{grid-template-columns:1fr;max-width:520px;margin:42px auto}
  .rd-options article{min-height:0;padding:24px}
- .rd-options .rd-featured{box-shadow:0 0 0 8px #fbc5d3}
  :is(.redesign,.app-design) .rd-panel li{grid-template-columns:34px 1fr}
  :is(.redesign,.app-design) .rd-panel p{font-size:16px}
 }
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
  .rd-options article{transition:transform .42s cubic-bezier(.22,.7,.25,1)}
- .redesign .rd-options article:hover{transform:translateY(-5px) rotate(-1.25deg)}
- .redesign .rd-options .rd-featured:hover{transform:translateY(-5px) rotate(1.25deg)}
- .app-design .rd-options article:hover{transform:scale(1.035)}
+ .rd-options article:hover{transform:scale(1.035)}
  .rd-options a{transition:background-color .25s,color .25s}
 }
 
@@ -171,16 +167,23 @@
 .app-design .rd-plans :is(p,small){color:#405b7e}
 .app-design .rd-plans .ed-wrap>p{max-width:468px}
 .app-design .rd-options article{border-color:#bad4f9}
-.app-design .rd-options .rd-featured{
+.redesign .rd-scope h2{font-size:clamp(32px,3.4vw,49px)}
+.redesign .rd-panel li{align-items:baseline}
+.redesign .rd-panel p{line-height:1.45}
+.redesign .rd-panel:last-child li{margin-top:18px}
+.redesign .rd-options article{border-color:#f9dce4}
+.redesign .rd-options{--plan-frame:linear-gradient(30deg,#fbbccc,#ffe6ed)}
+.app-design .rd-options{--plan-frame:linear-gradient(35deg,#83b8ff,#deecff)}
+.rd-options article.rd-featured{
  border-color:transparent;box-shadow:none;position:relative;isolation:isolate
 }
-.app-design .rd-featured:before{
+.rd-options .rd-featured:before{
  content:"";position:absolute;inset:-16px;z-index:-1;border:14px solid transparent;border-radius:40px;
- background:linear-gradient(white,white) padding-box,linear-gradient(35deg,#83b8ff,#deecff) border-box
+ background:linear-gradient(white,white) padding-box,var(--plan-frame) border-box
 }
 .app-design .rd-options a{background:#cee3ff}
 .app-design .rd-options li:before{color:#245593;background:#e7f1ff}
 .app-design .rd-featured li:before,.app-design .rd-options a:is(:hover,:focus-visible){background:#305f9e;color:white}
 @media(max-width:1050px){
- .app-design .rd-featured:before{inset:-10px;border-width:8px;border-radius:34px}
+ .rd-options .rd-featured:before{inset:-10px;border-width:8px;border-radius:34px}
 }
