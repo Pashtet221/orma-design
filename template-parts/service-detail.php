@@ -29,8 +29,8 @@ $terms = get_page_by_path( 'user-agreement' ) ?: get_page_by_path( 'polzovatelsk
 			</div>
 		</div>
 	</section>
-	<?php if ( 'redesign' === $args['slug'] ) : ?>
-		<?php get_template_part( 'template-parts/redesign-plans' ); ?>
+	<?php if ( in_array( $args['slug'], array( 'redesign', 'app-design' ), true ) ) : ?>
+		<?php get_template_part( 'template-parts/' . $args['slug'] . '-plans' ); ?>
 	<?php endif; ?>
 	<div class="ed-wrap">
 		<section class="rd-stages">
