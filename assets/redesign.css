@@ -223,44 +223,58 @@
 
 /* Mobile service pages with stacked pricing cards */
 @media(max-width:760px){
- :is(.app-design,.redesign,.shop-design) .ed-wrap{width:calc(100% - clamp(32px,12.3vw,48px))}
- :is(.app-design,.redesign,.shop-design) .rd-gradient{background-size:100% 100%}
- :is(.app-design,.redesign,.shop-design) .rd-intro{padding:62px 0;min-height:408px}
- .service-detail:is(.app-design,.redesign,.shop-design) h1{font-size:clamp(27px,8.2vw,38px);line-height:1.2;max-width:10em;text-wrap:wrap}
- :is(.app-design,.redesign,.shop-design) .rd-intro p{font-size:16px;line-height:1.45;margin:12px 0 38px;max-width:20em}
- :is(.app-design,.redesign,.shop-design) .rd-intro .ed-pill{width:100%;min-height:52px;padding-inline:12px}
- :is(.app-design,.redesign,.shop-design) .rd-scope{padding:36px 0 40px}
- :is(.app-design,.redesign,.shop-design) .rd-scope .ed-grid{margin-top:22px;gap:16px;grid-template-columns:1fr}
- :is(.app-design,.redesign,.shop-design) .rd-panel{padding:26px 24px;border-radius:28px}
- :is(.app-design,.redesign,.shop-design) .rd-panel h3{font-size:22px;padding:0}
- :is(.app-design,.redesign,.shop-design) .rd-panel li,:is(.app-design,.redesign,.shop-design) .rd-panel:last-child li{margin-top:20px;grid-template-columns:30px 1fr}
- :is(.app-design,.redesign,.shop-design) .rd-panel h4,:is(.app-design,.redesign,.shop-design) .rd-panel li:before{font-size:16px}
- :is(.app-design,.redesign,.shop-design) .rd-panel p{font-size:15px;line-height:1.4;margin-top:4px}
- :is(.app-design,.redesign,.shop-design) .rd-plans{padding:36px 0}
- :is(.app-design,.redesign,.shop-design) .rd-plans h2{font-size:24px;line-height:1.22;max-width:13em;margin:auto;text-wrap:balance}
- :is(.app-design,.redesign,.shop-design) .rd-plans .ed-wrap>p,:is(.app-design,.redesign,.shop-design) .rd-plans small{font-size:14px;line-height:1.4}
- :is(.app-design,.redesign,.shop-design) .rd-options{margin:16px auto 20px;gap:24px}
- :is(.app-design,.redesign,.shop-design) .rd-options article{padding:24px 20px}
- :is(.app-design,.redesign,.shop-design) .rd-options strong{font-size:30px;margin:16px 0}
- :is(.app-design,.redesign,.shop-design) .rd-options p{font-size:14px}
- :is(.app-design,.redesign,.shop-design) .rd-options a{margin:32px 0 16px;font-size:14px}
- :is(.app-design,.redesign,.shop-design) .rd-options li{font-size:14px;margin-top:8px}
- :is(.app-design,.redesign,.shop-design) .rd-stages{margin:0 0 56px;padding-top:28px}
- :is(.app-design,.redesign,.shop-design) .rd-stages>p{margin-bottom:8px}
- :is(.app-design,.redesign,.shop-design) .rd-stages li{grid-template-columns:1fr;gap:8px;border:0;padding:14px 0}
- :is(.app-design,.redesign,.shop-design) .rd-stages li p{grid-column:1}
- :is(.app-design,.redesign,.shop-design) .rd-stages li:before{font-size:13px}
- :is(.app-design,.redesign,.shop-design) .rd-examples .ed-grid{gap:16px;margin-top:32px}
- :is(.app-design,.redesign,.shop-design) .ed-card{aspect-ratio:342/250;border-radius:28px}
- :is(.app-design,.redesign,.shop-design) .ed-glass{font-size:0;padding:12% 24px 16px}
- :is(.app-design,.redesign,.shop-design) .ed-glass h3{font-size:22px}
- :is(.app-design,.redesign,.shop-design) .ed-faq{margin:60px 0 72px}
- :is(.app-design,.redesign,.shop-design) .ed-faq summary{font-size:16px}
- :is(.app-design,.redesign,.shop-design) .ed-faq .faq-indicator{width:40px;height:40px}
- :is(.app-design,.redesign,.shop-design) .rd-contact{padding:34px 0}
- :is(.app-design,.redesign,.shop-design) .rd-contact h2{font-size:28px}
- :is(.app-design,.redesign,.shop-design) .rd-contact .ed-wrap>div p{font-size:16px;line-height:1.4}
- :is(.app-design,.redesign,.shop-design) .rd-contact form{padding:22px 20px;border-radius:24px}
+ .service-detail .ed-wrap{width:calc(100% - clamp(32px,12.3vw,48px))}
+ .service-detail .rd-gradient{background-size:100% 100%}
+ .service-detail .rd-intro{padding:62px 0;min-height:408px}
+ .service-detail:is(.app-design,.redesign,.shop-design,.service) h1{font-size:clamp(27px,8.2vw,38px);line-height:1.2;max-width:10em;text-wrap:wrap}
+ .service-detail .rd-intro p{font-size:16px;line-height:1.45;margin:12px 0 38px;max-width:20em}
+ .service-detail .rd-intro .ed-pill{width:100%;min-height:52px;padding-inline:12px}
+ .service-detail .rd-scope{padding:36px 0 40px}
+ .service-detail .rd-scope .ed-grid{margin-top:22px;gap:16px;grid-template-columns:1fr}
+ .service-detail .rd-panel{padding:26px 24px;border-radius:28px}
+ .service-detail .rd-panel h3{font-size:22px;padding:0}
+ .service-detail .rd-panel li,.service-detail .rd-panel:last-child li{margin-top:20px;grid-template-columns:30px 1fr}
+ .service-detail .rd-panel h4,.service-detail .rd-panel li:before{font-size:16px}
+ .service-detail .rd-panel p{font-size:15px;line-height:1.4;margin-top:4px}
+ .service-detail .rd-plans{padding:36px 0}
+ .service-detail .rd-plans h2{font-size:24px;line-height:1.22;max-width:13em;margin:auto;text-wrap:balance}
+ .service-detail .rd-plans .ed-wrap>p,.service-detail .rd-plans small{font-size:14px;line-height:1.4}
+ .service-detail .rd-options{margin:16px auto 20px;gap:24px}
+ .service-detail .rd-options article{padding:24px 20px}
+ .service-detail .rd-options strong{font-size:30px;margin:16px 0}
+ .service-detail .rd-options p{font-size:14px}
+ .service-detail .rd-options a{margin:32px 0 16px;font-size:14px}
+ .service-detail .rd-options li{font-size:14px;margin-top:8px}
+ .service-detail .rd-stages{margin:0 0 56px;padding-top:28px}
+ .service-detail .rd-stages>p{margin-bottom:8px}
+ .service-detail .rd-stages li{grid-template-columns:1fr;gap:8px;border:0;padding:14px 0}
+ .service-detail .rd-stages li p{grid-column:1}
+ .service-detail .rd-stages li:before{font-size:13px}
+ .service-detail .rd-examples .ed-grid{gap:16px;margin-top:32px}
+ .service-detail .ed-card{aspect-ratio:342/250;border-radius:28px}
+ .service-detail .ed-glass{font-size:0;padding:12% 24px 16px}
+ .service-detail .ed-glass h3{font-size:22px}
+ .service-detail .ed-faq{margin:60px 0 72px}
+ .service-detail .ed-faq summary{font-size:16px}
+ .service-detail .ed-faq .faq-indicator{width:40px;height:40px}
+ .service-detail .rd-contact{padding:34px 0}
+ .service-detail .rd-contact h2{font-size:28px}
+ .service-detail .rd-contact .ed-wrap>div p{font-size:16px;line-height:1.4}
+ .service-detail .rd-contact form{padding:22px 20px;border-radius:24px}
+
+ .service-detail.service .rd-intro p{margin:48px 0 40px;max-width:21em}
+ .service-detail.service .rd-scope{padding:36px 0 32px}
+ .service-detail.service .rd-panel p{font-size:14px}
+ .service-detail.service .rd-plans{padding:36px 0}
+ .service-detail.service .rd-plans h2{font-size:clamp(24px,7.15vw,32px);max-width:11em}
+ .service-detail.service .rd-plans .ed-wrap>p{font-size:16px;max-width:17em;margin:12px auto 22px}
+ .service-detail.service .rd-plans small{max-width:22em;margin:auto}
+ .service-detail.service .rd-options a{margin-top:14px}
+ .service-detail.service .rd-options li{margin-top:9px}
+ .service-detail.service .rd-examples h2{max-width:11em}
+ .service-detail.service .rd-examples .ed-grid{margin-top:12px}
+ .service-detail.service .rd-contact h2 br{display:none}
+ .service-detail.service .rd-contact .ed-wrap{gap:48px}
 
  .shop-design .rd-intro p{max-width:none;margin-bottom:62px}
  .shop-design .rd-panel p{font-size:14px}
