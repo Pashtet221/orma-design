@@ -13,7 +13,7 @@
 			<?php foreach ( array( 'email'=>'Почта', 'telegram'=>'Telegram', 'whatsapp'=>'WhatsApp', 'max'=>'MAX', 'linkedin'=>'LinkedIn' ) as $channel => $icon ) : ?>
 				<a href="<?php echo esc_url( orma_contact_url( $channel ) ?: orma_url( 'contacts' ) ); ?>" aria-label="<?php echo esc_attr( $icon ); ?>">
 					<svg width="26" height="26" aria-hidden="true" fill="currentColor">
-						<use href="<?php echo esc_url( get_theme_file_uri( '/assets/media/footer-icons.svg' ) . '#' . $channel ); ?>"></use>
+						<use href="<?php echo esc_url( get_theme_file_uri( '/assets/media/footer-icons.svg' ) . '?v=2#' . $channel ); ?>"></use>
 					</svg>
 				</a>
 			<?php endforeach; ?>

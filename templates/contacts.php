@@ -28,7 +28,7 @@ $privacy = get_privacy_policy_url();
 							<a href="<?php echo esc_url( $url ?: '#orma-form' ); ?>" <?php if ( ! $url ) : ?>title="Написать через форму на сайте"<?php endif; ?>>
 								<span>
 									<svg width="28" height="28" aria-hidden="true" fill="currentColor">
-										<use href="<?php echo esc_url( get_theme_file_uri( '/assets/media/footer-icons.svg' ) . '#' . $channel ); ?>"></use>
+										<use href="<?php echo esc_url( get_theme_file_uri( '/assets/media/footer-icons.svg' ) . '?v=2#' . $channel ); ?>"></use>
 									</svg>
 								</span>
 								<?php echo esc_html( $label ); ?>
