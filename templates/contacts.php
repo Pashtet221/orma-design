@@ -36,13 +36,6 @@ $privacy = get_privacy_policy_url();
 						</li>
 					<?php endforeach; ?>
 				</ul>
-				<div id="orma-max" tabindex="-1">
-					<strong>Найти в MAX</strong>
-					<p>Добавьте номер в контакты и откройте MAX.</p>
-					<input type="text" aria-label="Номер для MAX" readonly value="+<?php echo esc_attr( ORMA_CONTACT_PHONE ); ?>">
-					<button type="button" hidden aria-live="polite">Скопировать номер</button>
-					<a href="#orma-top" aria-label="Закрыть">×</a>
-				</div>
 			</div>
 			<form id="orma-form" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" aria-labelledby="contact-heading">
 				<h2 id="contact-heading">Напишите о проекте</h2>

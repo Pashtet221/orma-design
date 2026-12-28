@@ -119,6 +119,7 @@ function orma_render( $template ) {
 
 const ORMA_CONTACT_PHONE = '79250404196';
 const ORMA_SOCIAL_URLS = array(
+	'max' => 'https://max.ru/u/f9LHodD0cOKBaHTEFs1Yga6dYxjz6117PYVlQ-p_uSTxHfWZ6xq641Uutcc',
 	'telegram' => 'https://t.me/DIZ_graphic',
 	'whatsapp' => 'https://wa.me/' . ORMA_CONTACT_PHONE,
 	'linkedin' => 'https://www.linkedin.com/in/alena-damuts-32ba5b427/',
@@ -135,9 +136,6 @@ function orma_contact_url( $channel ) {
 	}
 	if ( isset( ORMA_SOCIAL_URLS[ $channel ] ) ) {
 		return get_theme_mod( 'orma_profile_' . $channel, ORMA_SOCIAL_URLS[ $channel ] ) ?: ORMA_SOCIAL_URLS[ $channel ];
-	}
-	if ( 'max' === $channel ) {
-		return get_theme_mod( 'orma_max' ) ?: orma_url( 'contacts' ) . '#orma-max';
 	}
 	return get_theme_mod( 'orma_' . $channel, '' );
 }

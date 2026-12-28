@@ -209,19 +209,3 @@ if (serviceSteps && 'IntersectionObserver' in window && !matchMedia('(prefers-re
     }, {threshold: 0.15});
     observer.observe(serviceSteps);
 }
-
-const maxContact = document.getElementById('orma-max');
-if (maxContact && navigator.clipboard?.writeText) {
-    const phone = maxContact.querySelector('input');
-    const copy = maxContact.querySelector('button');
-    copy.hidden = false;
-    copy.addEventListener('click', async () => {
-        try {
-            await navigator.clipboard.writeText(phone.value);
-            copy.textContent = 'Номер скопирован';
-        } catch {
-            phone.select();
-            copy.textContent = 'Скопируйте выделенный номер';
-        }
-    });
-}
