@@ -47,23 +47,47 @@
  .contact-page #orma-process p{font-size:16px}
 }
 @media(max-width:760px){
- .contact-band{background:linear-gradient(145deg,#070c2b,#253778 44%,#9faef4)}
- .contact-band .ed-wrap{grid-template-columns:100%;gap:36px;padding-block:44px}
- .contact-intro h1{font-size:clamp(27px,7vw,32px)}
- .contact-intro p{font-size:16px;margin-bottom:24px;max-width:350px}
- .contact-intro ul{grid-template-columns:1fr 1fr;gap:12px}
- .contact-intro a{font-size:16px;gap:9px;min-height:44px}
- .contact-intro span{width:38px;height:38px}
- .contact-intro svg{width:23px}
- .contact-band form{padding:18px}
- .contact-band h2{font-size:21px}
- .contact-band button{width:100%;justify-content:center}
- .contact-page #orma-process{padding-block:48px 64px}
- .contact-page #orma-process h2{font-size:clamp(27px,7vw,36px)}
- .contact-page #orma-process ol{grid-template-columns:100%;gap:36px;margin-top:40px}
- .contact-page #orma-process li{width:auto}
- .contact-page #orma-process li:before{width:72px;height:72px;border-radius:18px;font-size:28px;margin-bottom:20px}
- .contact-page #orma-process p{margin-top:6px}
+ .orma-topbar header{min-height:64px}
+ .orma-topbar img{width:100px}
+ .orma-topbar .orma-menu-toggle{width:44px;height:44px;justify-content:end;font-size:0;gap:0}
+ .orma-topbar .orma-menu-toggle:after{width:24px;height:16px;border-block-width:2px;background-size:100% 2px}
+ .contact-band{
+  background:radial-gradient(ellipse 88% 98% at 80% 0%,#adb6fa,#8492d9 22%,#394c92 51%,#11194d 73%,transparent 100%),
+   linear-gradient(40deg,#000204 20%,#1a2862)
+ }
+ .contact-band .ed-wrap{grid-template-columns:100%;gap:24px;padding-block:27px 17px}
+ .contact-intro h1{font-size:28px}
+ .contact-intro p{font-size:15px;line-height:1.5;margin:8px 0 19px}
+ .contact-intro p br{display:block}
+ .contact-intro ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}
+ .contact-intro a{font-size:16px;gap:12px}
+ .contact-intro span{width:40px;height:40px;border-radius:10px}
+ .contact-intro svg{width:28px;height:28px}
+ .contact-band form{padding:20px 20px 24px;gap:12px;font-size:13px;min-height:482px}
+ .contact-band h2{font-size:22px}
+ .contact-band input:not([type=checkbox],[hidden]){height:48px}
+ .contact-band :is(input,textarea)::placeholder{font-size:14px}
+ .contact-band button{width:100%;height:44px;font-size:15px;justify-content:center}
+ .contact-band .contact-consent a{display:block}
+ .contact-page{background:white}
+ .contact-page #orma-process{width:100%;padding:36px 20px 46px;text-align:left;background:#f7f8f5;border-radius:18px}
+ .contact-page #orma-process h2{font-size:28px}
+ .contact-page #orma-process ol{grid-template-columns:100%;gap:36px;margin-top:29px;text-align:left}
+ .contact-page #orma-process li{width:auto;display:grid;grid-template-columns:72px 1fr;column-gap:12px;align-content:start;min-height:72px}
+ .contact-page #orma-process li:before{
+  grid-row:1/3;width:64px;height:64px;border-radius:17px;font-size:24px;margin:8px auto 0;transform:none;
+  background:linear-gradient(110deg,#f1f1ebdd,transparent),var(--shade);
+  box-shadow:inset 1px 1px 1px white,0 4px 12px #19191909
+ }
+ .contact-page #orma-process h3{font-size:18px}
+ .contact-page #orma-process p{margin:4px 0 0;font-size:14px;max-width:15em;text-wrap:pretty}
+ .orma-site .orma-end nav{font-size:16px;gap:24px 0}
+ .orma-site .end-base a{color:white;font-size:14px}
+ .orma-site .end-inner{padding-bottom:39px}
+}
+@media(max-width:360px){
+ .contact-intro a{font-size:14px;gap:7px}
+ .contact-intro p br{display:none}
 }
 @media(prefers-reduced-motion:reduce){
  .contact-intro a:hover span,.contact-band button:hover span,.contact-page .ed-pill:hover{transform:none}
