@@ -60,7 +60,7 @@ $steps = array(
 		</section>
 		<section class="ed-bio">
 			<a class="ed-photo" href="<?php echo esc_url( orma_url( 'about' ) ); ?>">
-				<img src="<?php echo esc_url( get_theme_file_uri( '/assets/media/about-img.png' ) ); ?>" alt="Об авторе — Елена" loading="lazy">
+				<img src="<?php echo esc_url( get_theme_file_uri( '/assets/media/elena-home.jpg' ) ); ?>" alt="Об авторе — Елена" loading="lazy">
 			</a>
 			<h2>Привет, я Елена.</h2>
 			<p>UX/UI-дизайнер. Создаю сайты и интерфейсы,<br> в которых эстетика сочетается с удобством.</p>
