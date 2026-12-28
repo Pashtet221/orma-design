@@ -39,7 +39,7 @@ $steps = array(
 	<section id="orma-top" class="ed-hero">
 		<div class="ed-wrap">
 			<?php get_template_part( 'template-parts/editorial-header' ); ?>
-			<h1>Дизайн под задачи<br> вашего проекта</h1>
+			<h1><span>Дизайн</span> под задачи<br> вашего проекта</h1>
 			<p>Создаю новые сайты и приложения, обновляю существующие.<br> Нахожу визуальное решение, которое подходит именно вашему бренду.</p>
 			<div class="ed-actions">
 				<a class="ed-pill" href="<?php echo esc_url( $contact ); ?>">Обсудить проект ↗</a>
@@ -100,7 +100,7 @@ $steps = array(
 	</div>
 	<section class="directions-cta">
 		<div class="ed-wrap">
-			<h2>Давайте обсудим<br> ваш проект</h2>
+			<h2><span>Давайте обсудим<br> ваш проект</span><span>Расскажите об идее<br> найдём подходящее решение.</span></h2>
 			<div>
 				<a class="ed-pill" href="<?php echo esc_url( $contact ); ?>">Обсудить проект ↗</a>
 				<p>Расскажите об идее —<br> найдём подходящее решение.</p>
