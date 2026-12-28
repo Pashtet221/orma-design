@@ -165,7 +165,20 @@
 .app-design .rd-panel:first-child li:before{color:#99c7ff}
 .app-design .rd-plans{color:#132645;padding-block:48px 24px}
 .app-design .rd-plans :is(p,small){color:#405b7e}
-.app-design .rd-plans .ed-wrap>p{max-width:600px}
+@media(min-width:761px){
+ .app-design .rd-scope{padding-bottom:62px}
+ .app-design .rd-plans{background:inherit;padding-block:12px 16px}
+ .app-design .rd-plans small{color:#626765}
+ .app-design .rd-options{margin-block:46px 34px}
+ .app-design .rd-stages{margin-top:82px}
+ .app-design .rd-examples{margin-left:16px;width:100%}
+}
+@media(min-width:1051px){
+ .app-design .rd-options{max-width:1252px;margin-inline:18px;gap:28px}
+ .app-design .rd-options article.rd-featured{border:10px solid transparent;background:linear-gradient(white,white) padding-box,var(--plan-frame) border-box}
+ .app-design .rd-featured:before{content:none}
+ .app-design .rd-options li{margin-top:9px}
+}
 .redesign .rd-scope{padding-block:40px 62px}
 .service-detail .rd-scope h2{font-size:clamp(32px,3.4vw,49px)}
 .service-detail .rd-panel li{align-items:baseline}
@@ -302,7 +315,6 @@
  .shop-design .rd-contact textarea{min-height:106px}
 
  .app-design .rd-plans h2{font-size:clamp(24px,7.15vw,32px);max-width:12em;line-height:1.25;text-wrap:wrap}
- .app-design .rd-plans .ed-wrap>p{display:none}
  .app-design .rd-options{margin-top:28px;gap:22px}
  .app-design .rd-plans small{max-width:22em;margin:auto}
 
