@@ -46,14 +46,14 @@
 .ed-services a+a,.ed-faq details+details{border-top:1px solid #dcddd8}
 .ed-services p,.ed-faq details p{font-size:clamp(16px,1.25vw,18px);margin-top:8px}
 .ed-bio,#orma-process{text-align:center}
-.ed-bio{margin:clamp(110px,13vw,188px) 0 clamp(100px,8.8vw,127px)}
+.ed-bio{margin:clamp(110px,11vw,158px) 0 clamp(100px,8.8vw,127px)}
 .ed-photo{display:block;position:relative;width:min(440px,75vw);aspect-ratio:1.42;margin:0 auto 58px}
 .ed-photo:before,.ed-photo img{position:absolute;width:68%;aspect-ratio:1;transition:transform .55s cubic-bezier(.22,.75,.27,1)}
 .ed-photo:before{content:"";top:-6%;right:0;background:linear-gradient(#d5e3d2,#edf1e9);border-radius:11%;transform:rotate(-12deg)}
 .ed-photo img{left:0;top:4%;border:5px solid white;object-fit:cover;object-position:50% 10%;border-radius:11%;transform:rotate(8deg)}
 .ed-photo:is(:hover,:focus-visible) img{transform:rotate(14deg)}
 .ed-photo:is(:hover,:focus-visible):before{transform:rotate(-19deg)}
-.ed-bio h2{font-size:clamp(36px,3.33vw,48px)}
+.ed-bio h2{font-size:clamp(36px,3.33vw,48px);letter-spacing:-.03em}
 .ed-bio p{margin:12px 0 48px}
 .ed-bio .ed-pill{color:white;background:var(--ink);padding-inline:40px}
 #orma-process ol{position:relative;display:flex;justify-content:space-between;list-style:none;margin-top:96px;counter-reset:step}
@@ -95,6 +95,22 @@
 .ed-posts img{display:block;width:100%;aspect-ratio:1.21;object-fit:cover;border-radius:30px;margin-bottom:16px;background:black}
 .ed-posts span{display:inline-block;padding:8px 12px;border-radius:24px;background:#e9ebe6;color:#5c5e5a;margin:0 6px 10px 0;font-size:14px}
 .ed-posts a:hover h3{text-decoration:underline}
+/* Homepage */
+.ed-project{
+ color:white;background:radial-gradient(ellipse 94% 175% at 68% 14%,#000103 4%,#090e2e 37%,#26367d 60%,transparent 88%),
+ linear-gradient(32deg,#c6cdff,#586abc 28%,#060a21 78%)
+}
+.ed-project .ed-wrap{display:flex;align-items:center;justify-content:space-between;gap:28px;min-height:300px;padding:48px 14px}
+.ed-project h2{font-size:clamp(42px,4.45vw,64px);letter-spacing:-.025em;line-height:1.15}
+.ed-project .ed-pill{min-width:256px;min-height:46px}
+.ed-project p{color:#ccc;font-size:16px;line-height:1.45;margin-top:24px}
+@media(min-width:761px){
+ .ed-bio p{font-size:clamp(20px,1.67vw,24px);line-height:1.2}
+ .ed-home #orma-process p{font-size:16px;line-height:1.4;text-wrap:balance}
+ .ed-home #orma-process h2,.ed-reading h2{letter-spacing:-.025em}
+ .ed-posts h3{line-height:1.23;max-width:15em}
+ .ed-posts img{border-radius:32px}
+}
 @media(max-width:980px){
  .ed-faq,.ed-services{grid-template-columns:1fr;gap:32px}
  .ed-faq h2{max-width:none;margin-bottom:12px}
@@ -106,6 +122,10 @@
 .ed-hero .orma-menu-items{display:flex;position:static;flex-direction:row;gap:inherit;background:none;padding:0}
 .ed-hero .orma-menu-items a{padding:0}
 @media(max-width:760px){
+ .ed-project .ed-wrap{flex-direction:column;align-items:start;padding:44px 0;min-height:0}
+ .ed-project h2{font-size:clamp(30px,8vw,42px)}
+ .ed-project .ed-wrap>div,.ed-project .ed-pill{width:100%;min-width:0}
+ .ed-project p{margin-top:16px;color:white}
  .editorial{--gap:16px}
  .ed-wrap{width:calc(100% - 40px)}
  .editorial h2{font-size:clamp(26px,7vw,36px);letter-spacing:-.035em}
