@@ -10,6 +10,9 @@ $terms = get_page_by_path( 'user-agreement' ) ?: get_page_by_path( 'polzovatelsk
 			<h1><?php echo esc_html( $args['title'] ); ?></h1>
 			<p><?php echo wp_kses_post( $args['description'] ); ?></p>
 			<a class="ed-pill" href="#orma-form"><?php echo esc_html( $args['cta'] ); ?> ↗</a>
+			<?php if ( 'redesign' === $args['slug'] ) : ?>
+				<a class="ed-pill rd-view-work" href="#rd-examples">Смотреть работы</a>
+			<?php endif; ?>
 		</div>
 	</section>
 	<section class="rd-scope">
@@ -42,7 +45,7 @@ $terms = get_page_by_path( 'user-agreement' ) ?: get_page_by_path( 'polzovatelsk
 				<?php endforeach; ?>
 			</ol>
 		</section>
-		<section class="rd-examples">
+		<section class="rd-examples" id="rd-examples">
 			<h2><?php echo esc_html( $args['examples_title'] ); ?></h2>
 			<div class="ed-grid">
 				<?php foreach ( array( 'Atelier' => 'featured-2.webp', 'Alder Home' => 'featured-3.webp' ) as $name => $image ) : ?>
