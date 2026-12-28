@@ -171,8 +171,23 @@
 .service-detail .rd-panel li{align-items:baseline}
 .service-detail .rd-panel p{line-height:1.45}
 .service-detail .rd-panel:last-child li{margin-top:18px}
-.redesign .rd-plans{padding-block:48px 34px}
-.redesign .rd-options{--plan-frame:linear-gradient(30deg,#fbbccc,#ffe6ed)}
+.redesign .rd-panel:last-child{background:linear-gradient(125deg,#f2a6b9,#fae9ed)}
+.redesign .rd-plans{background:inherit;padding-block:32px 16px}
+.redesign .rd-options{--plan-frame:linear-gradient(150deg,#ffdee8,#f875a5)}
+@media(min-width:761px){
+ .redesign .rd-plans .ed-wrap>p{display:none}
+ .redesign .rd-stages li{min-height:103px}
+ .redesign .rd-stages{margin:122px 0 94px}
+ .redesign .rd-examples{margin-left:16px;width:100%}
+ .redesign .rd-examples .ed-grid{margin-top:32px}
+}
+@media(min-width:1051px){
+ .redesign .rd-options{gap:28px;margin:48px 30px 34px}
+ .redesign .rd-options article{min-height:526px}
+ .redesign .rd-options article.rd-featured{border:10px solid transparent;background:linear-gradient(white,white) padding-box,var(--plan-frame) border-box}
+ .redesign .rd-featured:before{content:none}
+ .redesign .rd-options li{margin-top:9px}
+}
 .app-design .rd-options{--plan-frame:linear-gradient(35deg,#83b8ff,#deecff)}
 .rd-options article.rd-featured{
  border-color:transparent;box-shadow:none;position:relative;isolation:isolate
