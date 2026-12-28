@@ -117,7 +117,7 @@ function orma_render( $template ) {
 	get_footer();
 }
 
-const ORMA_CONTACT_PHONE = '79250404196';
+const ORMA_CONTACT_PHONE = '375255025442';
 const ORMA_SOCIAL_URLS = array(
 	'max' => 'https://max.ru/u/f9LHodD0cOKBaHTEFs1Yga6dYxjz6117PYVlQ-p_uSTxHfWZ6xq641Uutcc',
 	'telegram' => 'https://t.me/DIZ_graphic',
