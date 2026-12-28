@@ -171,13 +171,13 @@
  .app-design .rd-plans small{color:#626765}
  .app-design .rd-options{margin-block:46px 34px}
  .app-design .rd-stages{margin-top:82px}
- :is(.app-design,.shop-design) .rd-examples{margin-left:16px;width:100%}
+ :is(.app-design,.shop-design,.service-detail.service) .rd-examples{margin-left:16px;width:100%}
 }
 @media(min-width:1051px){
  .app-design .rd-options{max-width:1252px;margin-inline:18px;gap:28px}
- :is(.app-design,.shop-design) .rd-options article.rd-featured{border:10px solid transparent;background:linear-gradient(white,white) padding-box,var(--plan-frame) border-box}
- :is(.app-design,.shop-design) .rd-featured:before{content:none}
- :is(.app-design,.shop-design) .rd-options li{margin-top:9px}
+ :is(.app-design,.shop-design,.service-detail.service) .rd-options article.rd-featured{border:10px solid transparent;background:linear-gradient(white,white) padding-box,var(--plan-frame) border-box}
+ :is(.app-design,.shop-design,.service-detail.service) .rd-featured:before{content:none}
+ :is(.app-design,.shop-design,.service-detail.service) .rd-options li{margin-top:9px}
 }
 .redesign .rd-scope{padding-block:40px 62px}
 .service-detail .rd-scope h2{font-size:clamp(32px,3.4vw,49px)}
@@ -250,11 +250,18 @@
 .service-detail.service .rd-panel:first-child li:before{color:#a1dbaf}
 .service-detail.service .rd-plans{background:#f7f8f5;color:#193e30;padding-block:48px 24px}
 .service-detail.service .rd-plans :is(p,small){color:#4b6054}
-.service-detail.service .rd-plans .ed-wrap>p{max-width:460px}
-.service-detail.service .rd-options{--plan-frame:linear-gradient(35deg,#b3dc85,#edf7e3)}
-.service-detail.service .rd-options article:last-child{border-color:#cedbcc}
-.service-detail.service .rd-options a{background:#e5f0db}
-.service-detail.service .rd-featured a{background:#cfe5bd}
+@media(min-width:761px){
+ .service-detail.service .rd-scope{padding-bottom:60px}
+ .service-detail.service .rd-plans{background:inherit;padding-block:0 16px}
+ .service-detail.service .rd-options{margin-block:34px 36px}
+ .service-detail.service .rd-stages{margin-top:76px}
+}
+@media(min-width:1051px){
+ .service-detail.service .rd-options{margin-inline:30px;gap:28px}
+}
+.service-detail.service .rd-options{color:#35222b;--plan-frame:linear-gradient(35deg,#b3dc85,#edf7e3)}
+.service-detail.service .rd-options p{color:#69764c}
+.service-detail.service .rd-options a{background:#ebf0dd}
 .service-detail.service .rd-options li:before{background:#e6f1dc;color:#315e48}
 .service-detail.service .rd-featured li:before,.service-detail.service .rd-options a:is(:hover,:focus-visible){background:#32644c;color:white}
 
@@ -306,7 +313,7 @@
  .service-detail.service .rd-panel p{font-size:14px}
  .service-detail.service .rd-plans{padding:36px 0}
  .service-detail.service .rd-plans h2{font-size:clamp(24px,7.15vw,32px);max-width:11em}
- .service-detail.service .rd-plans .ed-wrap>p{font-size:16px;max-width:17em;margin:12px auto 22px}
+ .service-detail.service .rd-options{margin-top:26px}
  .service-detail.service .rd-plans small{max-width:22em;margin:auto}
  .service-detail.service .rd-options a{margin-top:14px}
  .service-detail.service .rd-options li{margin-top:9px}
