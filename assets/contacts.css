@@ -93,3 +93,10 @@
  .contact-intro a:hover span,.contact-band button:hover span,.contact-page .ed-pill:hover{transform:none}
  .contact-page #orma-process li:hover:before{transform:rotate(var(--turn))}
 }
+
+#orma-max{display:none;position:relative;margin-top:18px;padding:20px;border-radius:18px;background:#fff;color:#191b1b;scroll-margin:16px}
+#orma-max:target{display:block}
+#orma-max p{font-size:15px;margin:8px 0}
+#orma-max button{margin-top:12px}
+#orma-max button[hidden]{display:none}
+#orma-max a{position:absolute;right:4px;top:4px;width:44px;height:44px;justify-content:center;font-size:24px}

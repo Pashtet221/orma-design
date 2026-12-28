@@ -117,7 +117,12 @@ function orma_render( $template ) {
 	get_footer();
 }
 
-const ORMA_CONTACT_TELEGRAM = 'https://t.me/DIZ_vis';
+const ORMA_CONTACT_PHONE = '79250404196';
+const ORMA_SOCIAL_URLS = array(
+	'telegram' => 'https://t.me/DIZ_graphic',
+	'whatsapp' => 'https://wa.me/' . ORMA_CONTACT_PHONE,
+	'linkedin' => 'https://www.linkedin.com/in/alena-damuts-32ba5b427/',
+);
 const ORMA_CONTACT_EMAIL = 'info@orma-design.ru';
 
 function orma_contact_email() {
@@ -128,8 +133,11 @@ function orma_contact_url( $channel ) {
 	if ( 'email' === $channel ) {
 		return 'mailto:' . orma_contact_email();
 	}
-	if ( 'telegram' === $channel ) {
-		return get_theme_mod( 'orma_contact_telegram', ORMA_CONTACT_TELEGRAM );
+	if ( isset( ORMA_SOCIAL_URLS[ $channel ] ) ) {
+		return get_theme_mod( 'orma_profile_' . $channel, ORMA_SOCIAL_URLS[ $channel ] ) ?: ORMA_SOCIAL_URLS[ $channel ];
+	}
+	if ( 'max' === $channel ) {
+		return get_theme_mod( 'orma_max' ) ?: orma_url( 'contacts' ) . '#orma-max';
 	}
 	return get_theme_mod( 'orma_' . $channel, '' );
 }
@@ -138,12 +146,10 @@ function orma_customize( $customizer ) {
 	$customizer->add_section( 'orma_contacts', array( 'title' => 'ORMA — Контакты' ) );
 	$customizer->add_setting( 'orma_contact_email', array( 'default' => ORMA_CONTACT_EMAIL, 'sanitize_callback' => 'sanitize_email' ) );
 	$customizer->add_control( 'orma_contact_email', array( 'section' => 'orma_contacts', 'label' => 'Почта для заявок', 'type' => 'email' ) );
-	$customizer->add_setting( 'orma_contact_telegram', array( 'default' => ORMA_CONTACT_TELEGRAM, 'sanitize_callback' => 'esc_url_raw' ) );
-	$customizer->add_control( 'orma_contact_telegram', array( 'section' => 'orma_contacts', 'label' => 'Telegram', 'type' => 'url' ) );
-	$channels = array( 'max' => 'MAX', 'whatsapp' => 'WhatsApp', 'linkedin' => 'LinkedIn', 'dribbble' => 'Dribbble' );
+	$channels = array( 'telegram' => 'Telegram', 'max' => 'MAX', 'whatsapp' => 'WhatsApp', 'linkedin' => 'LinkedIn', 'dribbble' => 'Dribbble' );
 	foreach ( $channels as $channel => $label ) {
-		$key = 'orma_' . $channel;
-		$customizer->add_setting( $key, array( 'sanitize_callback' => 'esc_url_raw' ) );
+		$key = ( isset( ORMA_SOCIAL_URLS[ $channel ] ) ? 'orma_profile_' : 'orma_' ) . $channel;
+		$customizer->add_setting( $key, array( 'default' => ORMA_SOCIAL_URLS[ $channel ] ?? '', 'sanitize_callback' => 'esc_url_raw' ) );
 		$customizer->add_control( $key, array( 'section' => 'orma_contacts', 'label' => $label, 'type' => 'url' ) );
 	}
 }
