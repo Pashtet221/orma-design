@@ -105,15 +105,18 @@
  .direction-card:is(:first-child,:last-child) h3,.direction-card h3{font-size:23px;font-weight:500;text-wrap:wrap;line-height:1.2}
  .direction-card p,.direction-example p,.directions #orma-process p{font-size:14px;margin-top:6px}
  .directions .direction-label b{width:36px;height:36px}
- .direction-tags span{font-size:12px;padding:7px 10px}
+ .direction-tags{gap:10px 8px}
+ .direction-tags span{font-size:12px;line-height:16px;padding:6px 10px}
  .direction-card:nth-child(odd) .direction-tags,.direction-card:last-child .direction-tags{max-width:268px}
+ .direction-card:nth-child(2)>div:nth-child(2){margin-bottom:32px}
  .direction-card:last-child{min-height:348px}
  .directions #projects{display:grid;grid-template-columns:100%;margin-top:46px}
  .directions #projects .ed-row{display:contents}
  .directions .ed-row a{order:1;justify-self:center;margin-top:34px;font-size:18px;gap:16px}
  .directions #projects .ed-grid{margin-top:14px;gap:42px}
- .direction-example h3{font-size:22px;margin:14px 0 10px}
- .direction-example p{margin-top:14px}
+ .direction-example h3{font-size:20px;line-height:26px;margin:12px 0}
+ .direction-example .direction-tags span{padding:6px 14px}
+ .direction-example p{margin-top:16px;line-height:20px}
  .directions #orma-process{margin:66px 0 108px}
  .directions #orma-process h2{text-align:center}
  .directions #orma-process ol{grid-template-columns:100%;gap:48px;margin-top:24px;text-align:left}
