@@ -47,24 +47,33 @@
 }
 @media(max-width:760px){
  .work-wrap{width:calc(100% - 40px);left:0}
- .work-intro{min-height:580px;padding:124px 0 58px;background-size:145% 100%;background-position:60% center}
- .work-intro h1{font-size:clamp(32px,8.5vw,42px);text-wrap:balance}
- .work-intro br{display:none}
- .work-intro p{font-size:17px;line-height:1.4;margin-bottom:60px}
- .work-intro .ed-pill{min-width:0}
- #portfolio,#portfolio:has(.work-pages){padding:32px 0 64px}
- .work-filters{gap:8px;margin-bottom:26px}
- .work-filters a,.work-filters a:first-child{min-width:0;padding-inline:15px;font-size:13px;line-height:40px}
- .work-grid{grid-template-columns:1fr;gap:40px}
- .work-card h2{font-size:23px;margin:16px 4px 12px 0}
+ .orma-topbar:has(+ .work-page .work-intro) header{min-height:64px}
+ .work-intro{
+  min-height:700px;padding:118px 0 66px;align-items:stretch;
+  background:radial-gradient(ellipse 105% 88% at 96% 21%,#000306 6%,#210619 44%,transparent 90%),
+   linear-gradient(30deg,#fba9df,#802451 40%,#4a0e31)
+ }
+ .work-intro .ed-wrap{display:flex;flex-direction:column;margin-block:0;width:calc(100% - 48px)}
+ .work-intro h1{font-size:clamp(34px,11.3vw,54px);line-height:1.18;letter-spacing:-.04em}
+ .work-intro p{font-size:16px;line-height:1.5;margin:18px 0 40px;max-width:20em}
+ .work-intro p br{display:none}
+ .work-intro .ed-pill{min-width:0;font-size:14px}
+ #portfolio,#portfolio:has(.work-pages){padding:30px 0 52px}
+ .work-filters{gap:8px;margin-bottom:16px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+ .work-filters a,.work-filters a:first-child{flex:none;padding-inline:17px;font-size:12px;line-height:36px}
+ .work-filters a[aria-current]{order:-1}
+ .work-grid{grid-template-columns:1fr;gap:38px}
+ .work-card .work-cover{aspect-ratio:350/248}
+ .work-card h2{font-size:22px;margin:12px 0 10px}
  .work-tags{gap:6px}
- .work-tags span{font-size:11px;padding:7px 10px}
- .work-card p{margin-top:12px}
- .work-contact{padding:48px 0}
- .work-contact .ed-wrap{flex-direction:column;align-items:start}
- .work-contact h2{font-size:clamp(32px,8.6vw,42px)}
+ .work-tags span{font-size:11px;padding:0 10px;line-height:26px}
+ .work-card p{min-height:3.1em;font-size:14px;line-height:1.55;margin-top:12px}
+ .work-pages{margin-top:42px}
+ .work-contact{padding:32px 0 36px}
+ .work-contact .ed-wrap{flex-direction:column;align-items:start;gap:42px}
+ .work-contact h2{font-size:clamp(26px,7.7vw,38px);font-weight:500;line-height:1.2}
  .work-contact .ed-wrap>div,.work-contact .ed-pill{width:100%;min-width:0}
- .work-contact p{text-align:center;color:white;margin-top:18px}
+ .work-contact .ed-pill{min-height:48px;font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){
  .work-card:is(:hover,:focus-visible) :is(img,h2 span),.work-page .ed-pill:hover{transform:none}

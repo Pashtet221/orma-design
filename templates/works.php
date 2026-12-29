@@ -37,7 +37,7 @@ $page_url = $current > 1 ? add_query_arg( 'work_page', $current, $list_url ) : $
 		<main>
 			<section class="work-intro">
 				<div class="ed-wrap">
-					<h1>Проекты, в которых<br> дизайн решает задачу</h1>
+					<h1>Проекты, в <br class="ed-mobile">которых<br class="ed-desktop"> дизайн <br class="ed-mobile">решает задачу</h1>
 					<p>Сайты, интернет-магазины и цифровые сервисы.<br> От задачи и структуры — до готового интерфейса.</p>
 					<div class="ed-actions">
 						<a class="ed-pill" href="<?php echo esc_url( orma_url( 'contacts' ) ); ?>">Обсудить проект ↗</a>
@@ -83,10 +83,10 @@ $page_url = $current > 1 ? add_query_arg( 'work_page', $current, $list_url ) : $
 			</div>
 			<section class="work-contact">
 				<div class="ed-wrap">
-					<h2>Давайте обсудим<br> ваш проект</h2>
+					<h2><span class="ed-desktop">Давайте обсудим<br> ваш проект</span><span class="ed-mobile">Расскажите об идее<br> найдём подходящее решение.</span></h2>
 					<div>
 						<a class="ed-pill" href="<?php echo esc_url( orma_url( 'contacts' ) ); ?>">Обсудить проект ↗</a>
-						<p>Расскажите об идее —<br> найдём подходящее решение.</p>
+						<p class="ed-desktop">Расскажите об идее —<br> найдём подходящее решение.</p>
 					</div>
 				</div>
 			</section>
