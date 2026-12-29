@@ -49,9 +49,9 @@ $terms = get_page_by_path( 'user-agreement' ) ?: get_page_by_path( 'polzovatelsk
 		<section class="rd-examples" id="rd-examples">
 			<h2><?php echo esc_html( $args['examples_title'] ); ?></h2>
 			<div class="ed-grid">
-				<?php foreach ( array( 'Atelier' => 'featured-2.webp', 'Alder Home' => 'featured-3.webp' ) as $name => $image ) : ?>
+				<?php foreach ( array( 'Atelier' => 2, 'Alder Home' => 10 ) as $name => $project_id ) : ?>
 					<a class="ed-card" href="<?php echo esc_url( 'Atelier' === $name ? orma_project_url( 2 ) : orma_url( 'works' ) ); ?>">
-						<img src="<?php echo esc_url( get_theme_file_uri( '/assets/media/' . $image ) ); ?>" loading="lazy" alt="">
+						<img src="<?php echo esc_url( orma_project_cover_url( $project_id ) ); ?>" loading="lazy" alt="">
 						<div class="ed-glass"><h3><?php echo esc_html( $name ); ?></h3>Дизайн сайта · Концепт</div>
 					</a>
 				<?php endforeach; ?>

@@ -116,7 +116,7 @@
 .orma-home-v2 .orma-faq[open] .orma-faq-icon::after{transform:rotate(45deg)}
 .orma-home-v2 .v2-article-cover{background:#020202}
 .orma-home-v2 .v2-article-cover img{object-fit:cover}
-.orma-home-v2 .v2-article-cover .v2-demo-cover{object-fit:contain;padding:0 12px}
+
 .orma-home-v2 .v2-cta{border-radius:0 0 50px 50px;padding-top:58px;padding-bottom:70px}
 .orma-home-v2 .v2-cta h2{margin-top:0}
 .orma-home-v2 .v2-footer{border-radius:0;background:#0a0b0d;padding-top:85px}

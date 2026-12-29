@@ -38,7 +38,7 @@ $steps = array(
 					$image = get_theme_mod( $key . 'image' );
 					?>
 					<a class="ed-card" href="<?php echo esc_url( get_theme_mod( $key . 'url' ) ?: orma_url( 'works' ) ); ?>">
-						<img src="<?php echo esc_url( $image ?: get_theme_file_uri( '/assets/media/' . $item['image'] ) ); ?>" alt="" loading="lazy">
+						<img src="<?php echo esc_url( $image ?: orma_project_cover_url( $item['project'] ) ); ?>" alt="" loading="lazy">
 						<div class="ed-glass">
 							<h3><?php echo esc_html( get_theme_mod( $key . 'title', $item['title'] ) ); ?></h3>
 							<?php echo esc_html( get_theme_mod( $key . 'subtitle', $item['subtitle'] ) ); ?>
@@ -91,7 +91,7 @@ $steps = array(
 				<?php
 				$cards = array();
 				foreach ( get_posts( array( 'numberposts'=>6, 'post_status'=>'publish' ) ) as $article ) {
-					$cards[] = array( get_the_title( $article ), wp_list_pluck( get_the_category( $article->ID ), 'name' ), get_permalink( $article ), get_the_post_thumbnail_url( $article, 'large' ) );
+					$cards[] = array( get_the_title( $article ), wp_list_pluck( get_the_category( $article->ID ), 'name' ), get_permalink( $article ), get_the_post_thumbnail_url( $article, 'large' ) ?: orma_placeholder_url( $article->ID ) );
 				}
 				$samples = array(
 					array( 'Почему прототипы упрощают работу', array( 'UX/UI', 'Прототипирование' ) ),
@@ -101,9 +101,9 @@ $steps = array(
 				foreach ( array_slice( $samples, count( $cards ) ) as $sample ) {
 					$cards[] = array( $sample[0], $sample[1], orma_url( 'article' ), '' );
 				}
-				foreach ( $cards as list( $title, $tags, $url, $cover ) ) : ?>
+				foreach ( $cards as $index => list( $title, $tags, $url, $cover ) ) : ?>
 					<a href="<?php echo esc_url( $url ); ?>">
-						<img src="<?php echo esc_url( $cover ?: get_theme_file_uri( '/assets/media/home-imgHeroMinimalTypography1.png' ) ); ?>" loading="lazy" alt="">
+						<img src="<?php echo esc_url( $cover ?: orma_placeholder_url( $index + 3 ) ); ?>" loading="lazy" alt="">
 						<?php foreach ( $tags as $tag ) : ?><span><?php echo esc_html( $tag ); ?></span><?php endforeach; ?>
 						<h3><?php echo esc_html( $title ); ?></h3>
 					</a>

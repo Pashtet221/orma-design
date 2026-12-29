@@ -11,7 +11,7 @@
       <p class="orma-layout-101 orma-width orma-height" data-node="73:292">Как организовать контент до перехода к визуальному дизайну и разработке.</p>
       <p class="orma-layout-102 orma-width orma-height" data-node="73:293">Елена  ·  UX/UI  ·  6 минут чтения</p>
     </div>
-    <div class="orma-layout-103 orma-width orma-height" data-node="73:294"></div>
+    <div class="orma-layout-103 orma-width orma-height" data-node="73:294" style="background:center/cover url('<?php echo esc_url( orma_placeholder_url( 2 ) ); ?>')"></div>
   </section>
   <section class="orma-layout-104 orma-width orma-height orma-section" data-node="73:295">
     <p class="orma-layout-105 orma-width orma-height" data-node="73:296">Хорошие сайты не только красиво выглядят. Они помогают понять предложение, найти нужную информацию и сделать следующий шаг. Такая ясность начинается со структуры.</p>
@@ -51,7 +51,7 @@
     <h2 class="orma-layout-124 orma-width" data-node="38:1543">Читайте также</h2>
     <div class="orma-layout-125 orma-row orma-width orma-height" data-node="38:1544">
       <div class="orma-layout-126 orma-width orma-height" data-node="65:352">
-        <div class="orma-layout-127 orma-width orma-height" data-node="65:353"></div>
+        <div class="orma-layout-127 orma-width orma-height" data-node="65:353" style="background:center/cover url('<?php echo esc_url( orma_placeholder_url( 3 ) ); ?>')"></div>
         <div class="orma-layout-128 orma-row orma-width orma-height" data-node="65:354">          <div class="orma-layout-129 orma-row orma-width orma-height" data-node="65:355">            <p class="orma-layout-130 orma-width orma-height" data-node="65:356">UX/UI</p></div></div>
         <div class="orma-layout-131 orma-width orma-height" data-node="65:357">
           <p class="orma-layout-132">Почему прототипы</p>
@@ -61,7 +61,7 @@
         <a class="orma-layout-135 orma-width orma-height" data-node="65:359" href="<?php echo esc_url(orma_url("article")); ?>">Читать статью ↗</a>
       </div>
       <div class="orma-layout-126 orma-width orma-height" data-node="65:360">
-        <div class="orma-layout-127 orma-width orma-height" data-node="65:361"></div>
+        <div class="orma-layout-127 orma-width orma-height" data-node="65:361" style="background:center/cover url('<?php echo esc_url( orma_placeholder_url( 4 ) ); ?>')"></div>
         <div class="orma-layout-128 orma-row orma-width orma-height" data-node="65:362">          <div class="orma-layout-136 orma-row orma-width orma-height" data-node="65:363">            <p class="orma-layout-137 orma-width orma-height" data-node="65:364">WordPress</p></div></div>
         <div class="orma-layout-131 orma-width orma-height" data-node="65:365">
           <p class="orma-layout-132">Авторская тема</p>
@@ -71,7 +71,7 @@
         <a class="orma-layout-135 orma-width orma-height" data-node="65:367" href="<?php echo esc_url(orma_url("article")); ?>">Читать статью ↗</a>
       </div>
       <div class="orma-layout-126 orma-width orma-height" data-node="65:368">
-        <div class="orma-layout-127 orma-width orma-height" data-node="65:369"></div>
+        <div class="orma-layout-127 orma-width orma-height" data-node="65:369" style="background:center/cover url('<?php echo esc_url( orma_placeholder_url( 5 ) ); ?>')"></div>
         <div class="orma-layout-128 orma-row orma-width orma-height" data-node="65:370">          <div class="orma-layout-136 orma-row orma-width orma-height" data-node="65:371">            <p class="orma-layout-137 orma-width orma-height" data-node="65:372">WordPress</p></div></div>
         <div class="orma-layout-131 orma-width orma-height" data-node="65:373">
           <p class="orma-layout-132">Как упростить</p>

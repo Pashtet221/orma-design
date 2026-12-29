@@ -77,7 +77,7 @@ $steps = array(
 				<?php foreach ( $examples as $index => list( $name, $type, $description ) ) : ?>
 					<a class="direction-example" href="<?php echo esc_url( orma_project_url( $index + 1 ) ); ?>">
 						<div class="direction-cover">
-							<img src="<?php echo esc_url( get_theme_file_uri( "/assets/media/service-project-{$index}.webp" ) ); ?>" width="1024" height="768" alt="" loading="lazy">
+							<img src="<?php echo esc_url( orma_project_cover_url( $index + 1 ) ); ?>" width="1024" height="768" alt="" loading="lazy">
 						</div>
 						<h3><?php echo esc_html( $name ); ?><span aria-hidden="true">↗</span></h3>
 						<div class="direction-tags"><span><?php echo esc_html( $type ); ?></span><span>UX/UI</span><span>Концепт</span></div>

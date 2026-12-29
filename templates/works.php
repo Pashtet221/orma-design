@@ -52,7 +52,12 @@ $page_url = $current > 1 ? add_query_arg( 'work_page', $current, $list_url ) : $
 				<div class="work-grid">
 					<?php foreach ( array_slice( $projects, ( $current - 1 ) * 8, 8, true ) as $id => list( $title, $categories, $tags, $description ) ) : ?>
 						<a class="work-card" href="<?php echo esc_url( add_query_arg( 'project', $id, $page_url ) ); ?>">
-							<div class="work-cover"><?php echo wp_get_attachment_image( get_theme_mod( 'orma_project_cover_' . $id ), 'large', false, array( 'alt' => '' ) ); ?></div>
+							<div class="work-cover">
+								<?php $cover = wp_get_attachment_image( get_theme_mod( 'orma_project_cover_' . $id ), 'large', false, array( 'alt' => '' ) ); ?>
+								<?php if ( $cover ) : echo $cover; else : ?>
+									<img src="<?php echo esc_url( orma_placeholder_url( $id - 1 ) ); ?>" alt="" loading="lazy">
+								<?php endif; ?>
+							</div>
 							<h2><?php echo esc_html( $title ); ?><span aria-hidden="true">↗</span></h2>
 							<div class="work-tags">
 								<?php foreach ( $tags as $tag ) : ?><span><?php echo esc_html( $tag ); ?></span><?php endforeach; ?>

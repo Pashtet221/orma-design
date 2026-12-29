@@ -40,7 +40,7 @@
 .directions #projects{max-width:1280px;margin:90px auto 0}
 .directions .ed-grid{gap:28px}
 .direction-cover{border-radius:8px;overflow:hidden}
-.direction-cover img{display:block;width:100%;height:auto;transition:transform .75s cubic-bezier(.2,.7,.25,1)}
+.direction-cover img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;transition:transform .75s cubic-bezier(.2,.7,.25,1)}
 .direction-example h3{margin:20px 0 14px;font-size:26px;letter-spacing:-.02em}
 .direction-example .direction-tags span{background:#e8e9e7;padding:9px 14px}
 .direction-example p{margin-top:16px}

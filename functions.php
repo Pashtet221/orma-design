@@ -279,6 +279,16 @@ function orma_has_posts() {
 	return (bool) get_posts( array( 'numberposts' => 1, 'fields' => 'ids' ) );
 }
 
+// Shared temporary covers. Project IDs 1–8 follow orma_projects(), 9–10 are homepage extras.
+function orma_placeholder_url( $index ) {
+	return get_theme_file_uri( '/assets/media/placeholders/' . ( absint( $index ) % 10 + 1 ) . '.jpg' );
+}
+
+function orma_project_cover_url( $id, $size = 'large' ) {
+	$cover = get_theme_mod( 'orma_project_cover_' . $id );
+	return ( $cover ? wp_get_attachment_image_url( $cover, $size ) : '' ) ?: orma_placeholder_url( $id - 1 );
+}
+
 function orma_projects() {
 	// Keep project IDs stable for links from the services and home pages.
 	return array(
@@ -332,10 +342,10 @@ add_action( 'template_redirect', 'orma_track_article_view' );
 
 function orma_featured_defaults() {
 	return array(
-		1 => array( 'title'=>'Furnitra', 'subtitle'=>'Интернет-магазин мебели · Концепт', 'image'=>'featured-0.webp' ),
-		2 => array( 'title'=>'Orbit', 'subtitle'=>'Дизайн цифрового продукта · Концепт', 'image'=>'featured-1.webp' ),
-		3 => array( 'title'=>'Atelier', 'subtitle'=>'Дизайн сайта · Концепт', 'image'=>'featured-2.webp' ),
-		4 => array( 'title'=>'Alder Home', 'subtitle'=>'Дизайн сайта · Концепт', 'image'=>'featured-3.webp' ),
+		1 => array( 'title'=>'Furnitra', 'subtitle'=>'Интернет-магазин мебели · Концепт', 'project'=>9 ),
+		2 => array( 'title'=>'Orbit', 'subtitle'=>'Дизайн цифрового продукта · Концепт', 'project'=>1 ),
+		3 => array( 'title'=>'Atelier', 'subtitle'=>'Дизайн сайта · Концепт', 'project'=>2 ),
+		4 => array( 'title'=>'Alder Home', 'subtitle'=>'Дизайн сайта · Концепт', 'project'=>10 ),
 	);
 }
 

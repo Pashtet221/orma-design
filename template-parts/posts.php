@@ -19,7 +19,7 @@ $categories = get_categories();
 			$filters = array_map( static function ( $term ) { return 'cat-' . $term->term_id; }, $terms );
 			?>
 			<article class="orma-post-card" data-category="<?php echo esc_attr( implode( ' ', $filters ) ); ?>">
-				<a href="<?php the_permalink(); ?>" aria-label="<?php the_title_attribute(); ?>" class="orma-listed-cover"<?php if ( has_post_thumbnail() ) : ?> style="background-image:url('<?php echo esc_url( get_the_post_thumbnail_url( null, 'large' ) ); ?>')"<?php endif; ?>></a>
+				<a href="<?php the_permalink(); ?>" aria-label="<?php the_title_attribute(); ?>" class="orma-listed-cover" style="background-image:url('<?php echo esc_url( get_the_post_thumbnail_url( null, 'large' ) ?: orma_placeholder_url( get_the_ID() ) ); ?>')"></a>
 				<?php if ( $terms ) : ?><p class="orma-post-category"><?php echo esc_html( $terms[0]->name ); ?></p><?php endif; ?>
 				<h2><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h2>
 				<?php the_excerpt(); ?>
