@@ -4,7 +4,7 @@ defined( 'ABSPATH' ) || exit;
 get_template_part( 'template-parts/service-detail', null, array(
 	'slug' => 'shop-design',
 	'title' => 'Дизайн интернет-магазинов',
-	'description' => 'Проектирую витрины, каталоги и оформление заказа. Помогаю<br> покупателям легко выбрать товар и завершить покупку.',
+	'description' => 'Проектирую витрины, каталоги и оформление заказа.<br class="ed-mobile"> Помогаю<br> покупателям легко выбрать товар и завершить покупку.',
 	'cta' => 'Обсудить магазин',
 	'scope_title' => 'Что входит в дизайн магазина?',
 	'scope' => array(

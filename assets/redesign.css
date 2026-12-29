@@ -322,28 +322,37 @@
  .service-detail.service .rd-contact h2 br{display:none}
  .service-detail.service .rd-contact .ed-wrap{gap:48px}
 
- .shop-design .rd-intro p{max-width:none;margin-bottom:62px}
- .shop-design .rd-panel p{font-size:14px}
- .shop-design .rd-panel li{margin-top:18px}
  .shop-design .rd-plans h2{font-size:clamp(24px,7.15vw,32px);max-width:11em;text-wrap:wrap}
- .shop-design .rd-options{margin-top:26px}
- .shop-design .rd-examples .ed-grid{gap:20px;margin-top:16px}
- .shop-design .ed-faq{margin:60px 0 46px}
  .shop-design .rd-contact textarea{min-height:106px}
 
  .app-design .rd-plans h2{font-size:clamp(24px,7.15vw,32px);max-width:12em;line-height:1.25;text-wrap:wrap}
  .app-design .rd-plans small{max-width:22em;margin:auto}
 
- .orma-topbar:has(+ :is(.redesign,.app-design)){background:transparent;margin-bottom:-64px}
- .orma-topbar:has(+ :is(.redesign,.app-design)) header{min-height:64px}
- :is(.redesign,.app-design) .rd-intro{padding:132px 0 80px;min-height:700px;align-items:stretch}
- :is(.redesign,.app-design) .rd-intro .ed-wrap{display:flex;flex-direction:column;margin-block:0}
- .service-detail:is(.redesign,.app-design) h1{font-size:clamp(40px,11.3vw,52px);max-width:7em;line-height:1.15}
- :is(.redesign,.app-design) .rd-intro p{margin:18px 0 40px;max-width:21em;font-size:15px;line-height:1.55}
- :is(.redesign,.app-design) .rd-intro .ed-pill{font-size:14px}
- :is(.redesign,.app-design) .rd-intro a:first-of-type{margin-top:auto}
- :is(.redesign,.app-design) .rd-view-work{display:grid;background:#ffffff30;color:white;margin-top:12px;backdrop-filter:blur(12px)}
+ .orma-topbar:has(+ :is(.redesign,.app-design,.shop-design)){background:transparent;margin-bottom:-64px}
+ .orma-topbar:has(+ :is(.redesign,.app-design,.shop-design)) header{min-height:64px}
+ :is(.redesign,.app-design,.shop-design) .rd-intro{padding:132px 0 80px;min-height:700px;align-items:stretch}
+ :is(.redesign,.app-design,.shop-design) .rd-intro .ed-wrap{display:flex;flex-direction:column;margin-block:0}
+ .service-detail:is(.redesign,.app-design,.shop-design) h1{font-size:clamp(40px,11.3vw,52px);max-width:7em;line-height:1.15}
+ :is(.redesign,.app-design,.shop-design) .rd-intro p{margin:18px 0 40px;max-width:21em;font-size:15px;line-height:1.55}
+ :is(.redesign,.app-design,.shop-design) .rd-intro .ed-pill{font-size:14px}
+ :is(.redesign,.app-design,.shop-design) .rd-intro a:first-of-type{margin-top:auto}
+ :is(.redesign,.app-design,.shop-design) .rd-view-work{display:grid;background:#ffffff30;color:white;margin-top:12px;backdrop-filter:blur(12px)}
  .app-design .rd-intro{padding-block:116px 72px}
+ .shop-design .rd-intro{padding-block:116px 76px}
+ .service-detail.shop-design h1{font-size:clamp(40px,12.3vw,52px);line-height:1.06;max-width:6em}
+ .shop-design .rd-intro p{max-width:20em}
+ .shop-design .rd-intro p br.ed-mobile{display:block}
+ .service-detail.shop-design .rd-scope .ed-grid{margin-top:27px}
+ .shop-design .rd-gradient{
+  background-image:radial-gradient(ellipse 96% 64% at 82% 25%,#977bff,transparent 85%),
+   radial-gradient(ellipse 95% 54% at 46% 65%,#842c4d,transparent 90%),
+   linear-gradient(125deg,#393755,#312239 42%,#65518a)
+ }
+ .shop-design .rd-panel:first-child{min-height:452px}
+ .shop-design .rd-plans{padding-top:32px}
+ .service-detail.shop-design .rd-stages{padding-top:28px}
+ .service-detail.shop-design .rd-stages li{padding-block:18px}
+ .service-detail.shop-design .ed-faq{margin-block:66px 54px}
  .service-detail.app-design h1{max-width:6.4em}
  .app-design .rd-intro p{max-width:20em}
  .app-design .rd-panel:first-child{min-height:436px}
@@ -359,34 +368,34 @@
    radial-gradient(ellipse 113% 105% at 0% 61%,#bd5586,transparent 95%),
    linear-gradient(115deg,#ffd0d6,#f8cfc8 61%,#efeffe)
  }
- :is(.redesign,.app-design) .rd-scope .ed-grid{margin-top:14px}
- :is(.redesign,.app-design) .rd-panel h3{text-align:center}
- :is(.redesign,.app-design) .rd-panel p{font-size:14px}
- :is(.redesign,.app-design) .rd-scope h2{font-size:clamp(22px,7.15vw,32px)}
- :is(.redesign,.app-design) .rd-scope{padding-bottom:32px}
- :is(.redesign,.app-design) .rd-panel:first-child li{margin-top:26px}
- :is(.redesign,.app-design) .rd-panel:last-child li{margin-top:15px}
+ :is(.redesign,.app-design,.shop-design) .rd-scope .ed-grid{margin-top:14px}
+ :is(.redesign,.app-design,.shop-design) .rd-panel h3{text-align:center}
+ :is(.redesign,.app-design,.shop-design) .rd-panel p{font-size:14px}
+ :is(.redesign,.app-design,.shop-design) .rd-scope h2{font-size:clamp(22px,7.15vw,32px)}
+ :is(.redesign,.app-design,.shop-design) .rd-scope{padding-bottom:32px}
+ :is(.redesign,.app-design,.shop-design) .rd-panel:first-child li{margin-top:26px}
+ :is(.redesign,.app-design,.shop-design) .rd-panel:last-child li{margin-top:15px}
  .redesign .rd-plans h2{font-size:clamp(24px,7.15vw,32px);text-wrap:wrap}
- :is(.redesign,.app-design) .rd-options{gap:24px;margin:20px auto}
- :is(.redesign,.app-design) .rd-options article{min-height:516px;padding:24px 20px}
- :is(.redesign,.app-design) .rd-options h3{font-size:16px}
- :is(.redesign,.app-design) .rd-options strong{font-size:26px;margin:26px 0 20px;line-height:1.25}
- :is(.redesign,.app-design) .rd-options p{font-size:13px}
- :is(.redesign,.app-design) .rd-options article.rd-featured{border:10px solid transparent;background:linear-gradient(white,white) padding-box,var(--plan-frame) border-box}
- :is(.redesign,.app-design) .rd-featured:before{content:none}
- :is(.redesign,.app-design) .rd-options a{margin-top:14px}
+ :is(.redesign,.app-design,.shop-design) .rd-options{gap:24px;margin:20px auto}
+ :is(.redesign,.app-design,.shop-design) .rd-options article{min-height:516px;padding:24px 20px}
+ :is(.redesign,.app-design,.shop-design) .rd-options h3{font-size:16px}
+ :is(.redesign,.app-design,.shop-design) .rd-options strong{font-size:26px;margin:26px 0 20px;line-height:1.25}
+ :is(.redesign,.app-design,.shop-design) .rd-options p{font-size:13px}
+ :is(.redesign,.app-design,.shop-design) .rd-options article.rd-featured{border:10px solid transparent;background:linear-gradient(white,white) padding-box,var(--plan-frame) border-box}
+ :is(.redesign,.app-design,.shop-design) .rd-featured:before{content:none}
+ :is(.redesign,.app-design,.shop-design) .rd-options a{margin-top:14px}
  .redesign .rd-plans small{max-width:21em;margin:auto}
- :is(.redesign,.app-design) .rd-options li{margin-top:9px}
- :is(.redesign,.app-design) .rd-stages h2{font-size:clamp(23px,7.15vw,32px)}
+ :is(.redesign,.app-design,.shop-design) .rd-options li{margin-top:9px}
+ :is(.redesign,.app-design,.shop-design) .rd-stages h2{font-size:clamp(23px,7.15vw,32px)}
  .redesign .rd-examples h2{max-width:11em}
- :is(.redesign,.app-design) .rd-examples .ed-grid{margin-top:12px}
- :is(.redesign,.app-design) .rd-stages{padding-top:40px;margin-bottom:48px}
- :is(.redesign,.app-design) .rd-stages li{padding-block:14px}
- :is(.redesign,.app-design) .rd-stages h3{font-size:17px}
- :is(.redesign,.app-design) .rd-stages p{font-size:15px}
- :is(.redesign,.app-design) .ed-faq summary{font-size:15px}
- :is(.redesign,.app-design) .ed-faq{margin:68px 0 46px}
- :is(.redesign,.app-design) .rd-contact{padding:34px 0}
- :is(.redesign,.app-design) .rd-contact .ed-wrap>div p{font-size:15px}
- :is(.redesign,.app-design) .rd-contact .ed-wrap{gap:20px}
+ :is(.redesign,.app-design,.shop-design) .rd-examples .ed-grid{margin-top:12px}
+ :is(.redesign,.app-design,.shop-design) .rd-stages{padding-top:40px;margin-bottom:48px}
+ :is(.redesign,.app-design,.shop-design) .rd-stages li{padding-block:14px}
+ :is(.redesign,.app-design,.shop-design) .rd-stages h3{font-size:17px}
+ :is(.redesign,.app-design,.shop-design) .rd-stages p{font-size:15px}
+ :is(.redesign,.app-design,.shop-design) .ed-faq summary{font-size:15px}
+ :is(.redesign,.app-design,.shop-design) .ed-faq{margin:68px 0 46px}
+ :is(.redesign,.app-design,.shop-design) .rd-contact{padding:34px 0}
+ :is(.redesign,.app-design,.shop-design) .rd-contact .ed-wrap>div p{font-size:15px}
+ :is(.redesign,.app-design,.shop-design) .rd-contact .ed-wrap{gap:20px}
 }
