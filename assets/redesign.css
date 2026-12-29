@@ -340,21 +340,27 @@
  .redesign .rd-intro{padding:132px 0 80px;min-height:700px;align-items:stretch}
  .redesign .rd-intro .ed-wrap{display:flex;flex-direction:column;margin-block:0}
  .service-detail.redesign h1{font-size:clamp(40px,11.3vw,52px);max-width:7em;line-height:1.15}
- .redesign .rd-intro p{margin:18px 0 40px;max-width:18em}
+ .redesign .rd-intro p{margin:18px 0 40px;max-width:21em;font-size:15px;line-height:1.55}
+ .redesign .rd-intro .ed-pill{font-size:14px}
  .redesign .rd-intro a:first-of-type{margin-top:auto}
  .redesign .rd-view-work{display:grid;background:#ffffff30;color:white;margin-top:12px;backdrop-filter:blur(12px)}
- .redesign .rd-contact{background-size:125% 100%;background-position:45% center}
+ .redesign .rd-gradient{
+  background:radial-gradient(ellipse 102% 96% at 36% 0%,#f33220,#f55248cc 52%,transparent 100%),
+   radial-gradient(ellipse 113% 105% at 0% 61%,#bd5586,transparent 95%),
+   linear-gradient(115deg,#ffd0d6,#f8cfc8 61%,#efeffe)
+ }
  .redesign .rd-scope .ed-grid{margin-top:14px}
  .redesign .rd-panel h3{text-align:center}
  .redesign .rd-panel p{font-size:14px}
  .redesign .rd-scope h2{font-size:clamp(22px,7.15vw,32px)}
  .redesign .rd-scope{padding-bottom:32px}
- .redesign .rd-panel li{margin-top:23px}
+ .redesign .rd-panel:first-child li{margin-top:26px}
+ .redesign .rd-panel:last-child li{margin-top:15px}
  .redesign .rd-plans h2{font-size:clamp(24px,7.15vw,32px);text-wrap:wrap}
  .redesign .rd-options{gap:24px;margin:20px auto}
  .redesign .rd-options article{min-height:516px;padding:24px 20px}
  .redesign .rd-options h3{font-size:16px}
- .redesign .rd-options strong{font-size:24px;margin:28px 0 20px;line-height:1.25}
+ .redesign .rd-options strong{font-size:26px;margin:26px 0 20px;line-height:1.25}
  .redesign .rd-options p{font-size:13px}
  .redesign .rd-options article.rd-featured{border:10px solid transparent;background:linear-gradient(white,white) padding-box,var(--plan-frame) border-box}
  .redesign .rd-featured:before{content:none}
@@ -365,8 +371,12 @@
  .redesign .rd-examples h2{max-width:11em}
  .redesign .rd-examples .ed-grid{margin-top:12px}
  .redesign .rd-stages{padding-top:40px;margin-bottom:48px}
- .redesign .rd-stages li{padding-block:10px}
+ .redesign .rd-stages li{padding-block:14px}
+ .redesign .rd-stages h3{font-size:17px}
+ .redesign .rd-stages p{font-size:15px}
+ .redesign .ed-faq summary{font-size:15px}
  .redesign .ed-faq{margin:68px 0 46px}
  .redesign .rd-contact{padding:34px 0}
- .redesign .rd-intro{background-size:150% 100%;background-position:35% center}
+ .redesign .rd-contact .ed-wrap>div p{font-size:15px}
+ .redesign .rd-contact .ed-wrap{gap:20px}
 }
