@@ -49,8 +49,6 @@
 @media(max-width:760px){
  .orma-topbar header{min-height:64px}
  .orma-topbar img{width:100px}
- .orma-topbar .orma-menu-toggle{width:44px;height:44px;justify-content:end;font-size:0;gap:0}
- .orma-topbar .orma-menu-toggle:after{width:24px;height:16px;border-block-width:2px;background-size:100% 2px}
  .contact-band{
   background:radial-gradient(ellipse 88% 98% at 80% 0%,#adb6fa,#8492d9 22%,#394c92 51%,#11194d 73%,transparent 100%),
    linear-gradient(40deg,#000204 20%,#1a2862)

@@ -305,11 +305,7 @@ body.orma-site{margin:0;background:#fff;color:#171717;font-family:Inter,Arial,sa
   }
   details[open]::details-content{height:auto;opacity:1}
  }
- .orma-menu-items{
-  --menu-delay:.36s;
-  transform-origin:top;
-  transition:transform var(--menu-delay) var(--disclosure-ease),opacity var(--menu-delay) ease-in-out,visibility 0s
- }
+
 }
 
 /* Shared black header. The home and services headers sit inside their gradient heroes. */
@@ -338,19 +334,40 @@ body.orma-site{margin:0;background:#fff;color:#171717;font-family:Inter,Arial,sa
 @media(max-width:900px){
  .orma-topbar header{width:calc(100% - 40px);min-height:72px}
  .orma-topbar img{width:108px}
- .orma-topbar .ed-pill{display:none}
- .orma-topbar .orma-menu-toggle{
-  display:flex;align-items:center;gap:12px;width:auto;padding:0;border:0;
-  font:500 15px Inter,Arial,sans-serif;cursor:pointer
+ :is(.orma-topbar,.ed-hero) header .ed-pill{display:none}
+ :is(.orma-topbar,.ed-hero) .orma-menu-toggle{
+  display:flex;align-items:center;justify-content:end;gap:12px;width:auto;height:44px;
+  padding:0;border:0;background:none;color:white;font:500 15px Inter,Arial,sans-serif;cursor:pointer
  }
- .orma-topbar .orma-menu-toggle:after{
-  content:"";width:16px;height:12px;border-block:1.5px solid;
+ :is(.orma-topbar,.ed-hero) .orma-menu-toggle:after{
+  content:"";width:16px;height:14px;border-block:1.5px solid;
   background:linear-gradient(currentColor,currentColor) center/100% 1.5px no-repeat
  }
- .orma-topbar .orma-menu-items{gap:0;padding:8px 20px 16px;background:#111}
- .orma-topbar .orma-menu-items a{padding:14px 0}
- .orma-topbar .orma-menu-toggle[aria-expanded=false]+.orma-menu-items{
-  visibility:hidden;pointer-events:none;opacity:0;transform:translateY(-8px) scaleY(.97);
-  transition-delay:0s,0s,var(--menu-delay,0s)
+ .ed-hero header{--menu-edge:20px}
+ :is(.orma-topbar,.ed-hero header):before{
+  content:"";position:absolute;inset:0 calc(-1 * var(--menu-edge,0px));z-index:-1;
+  background:#111;opacity:0;pointer-events:none
+ }
+ :is(.orma-topbar,.ed-hero header):has(.orma-menu-toggle[aria-expanded=true]):before{opacity:1}
+ :is(.orma-topbar,.ed-hero) .orma-menu-items{
+  position:absolute;inset:100% calc(-1 * var(--menu-edge,0px)) auto;
+  display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;
+  gap:0;padding:14px 20px 16px;background:#111;color:white;
+  max-height:calc(100dvh - 76px);overflow-y:auto;clip-path:inset(0);
+  font:400 16px/1.25 Inter,Arial,sans-serif;letter-spacing:normal
+ }
+ .ed-hero .orma-menu-items{padding-top:26px}
+ :is(.orma-topbar,.ed-hero) .orma-menu-items a{display:block;padding:14px 0;color:white}
+ :is(.orma-topbar,.ed-hero) .orma-menu-toggle[aria-expanded=false]+.orma-menu-items{
+  visibility:hidden;pointer-events:none;opacity:0;clip-path:inset(0 0 100%);
+  transition-delay:0s,0s,var(--menu-duration,0s)
+ }
+}
+@media(max-width:760px){.directions .ed-hero header{--menu-edge:24px}}
+@media(max-width:900px) and (prefers-reduced-motion:no-preference){
+ :is(.orma-topbar,.ed-hero header):before{transition:opacity .24s ease}
+ :is(.orma-topbar,.ed-hero) .orma-menu-items{
+  --menu-duration:.38s;
+  transition:clip-path var(--menu-duration) var(--disclosure-ease),opacity .26s ease,visibility 0s
  }
 }

@@ -8,7 +8,12 @@ document.querySelectorAll('.orma-menu-toggle').forEach((toggle) => {
     document.addEventListener('click', (event) => {
         if (!navigation.contains(event.target) || event.target.closest('.orma-menu-items a')) setExpanded(false);
     });
-    navigation.addEventListener('keydown', (event) => {
+    const mobile = window.matchMedia('(max-width: 900px)');
+    mobile.addEventListener('change', () => setExpanded(false));
+    navigation.addEventListener('focusout', (event) => {
+        if (event.relatedTarget && !navigation.contains(event.relatedTarget)) setExpanded(false);
+    });
+    document.addEventListener('keydown', (event) => {
         if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
             setExpanded(false);
             toggle.focus();
