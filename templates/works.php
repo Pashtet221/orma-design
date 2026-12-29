@@ -36,9 +36,13 @@ $page_url = $current > 1 ? add_query_arg( 'work_page', $current, $list_url ) : $
 	<?php else : ?>
 		<main>
 			<section class="work-intro">
-				<div class="work-wrap">
+				<div class="ed-wrap">
 					<h1>Проекты, в которых<br> дизайн решает задачу</h1>
 					<p>Сайты, интернет-магазины и цифровые сервисы.<br> От задачи и структуры — до готового интерфейса.</p>
+					<div class="ed-actions">
+						<a class="ed-pill" href="<?php echo esc_url( orma_url( 'contacts' ) ); ?>">Обсудить проект ↗</a>
+						<a class="ed-pill" href="#portfolio">Смотреть работы</a>
+					</div>
 				</div>
 			</section>
 			<div class="work-wrap" id="portfolio">
