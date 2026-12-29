@@ -1,6 +1,7 @@
 <?php
 defined( 'ABSPATH' ) || exit;
 $action = 'orma_' . str_replace( '-', '_', $args['slug'] );
+$has_plans = in_array( $args['slug'], array( 'redesign', 'app-design', 'shop-design', 'service' ), true );
 $privacy = get_privacy_policy_url();
 $terms = get_page_by_path( 'user-agreement' ) ?: get_page_by_path( 'polzovatelskoe-soglashenie' );
 ?>
@@ -10,7 +11,7 @@ $terms = get_page_by_path( 'user-agreement' ) ?: get_page_by_path( 'polzovatelsk
 			<h1><?php echo esc_html( $args['title'] ); ?></h1>
 			<p><?php echo wp_kses_post( $args['description'] ); ?></p>
 			<a class="ed-pill" href="#orma-form"><?php echo esc_html( $args['cta'] ); ?> ↗</a>
-			<?php if ( in_array( $args['slug'], array( 'redesign', 'app-design', 'shop-design' ), true ) ) : ?>
+			<?php if ( $has_plans ) : ?>
 				<a class="ed-pill rd-view-work" href="#rd-examples">Смотреть работы</a>
 			<?php endif; ?>
 		</div>
@@ -32,7 +33,7 @@ $terms = get_page_by_path( 'user-agreement' ) ?: get_page_by_path( 'polzovatelsk
 			</div>
 		</div>
 	</section>
-	<?php if ( in_array( $args['slug'], array( 'redesign', 'app-design', 'shop-design', 'service' ), true ) ) : ?>
+	<?php if ( $has_plans ) : ?>
 		<?php get_template_part( 'template-parts/' . $args['slug'] . '-plans' ); ?>
 	<?php endif; ?>
 	<div class="ed-wrap">
